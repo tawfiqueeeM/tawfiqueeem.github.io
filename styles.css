@@ -128,3 +128,13 @@ h3 { font-size:clamp(25px,2vw,32px); line-height:1.12; letter-spacing:-.042em; t
   figcaption { gap:5px; font-size:12px }
   h1 { font-size:13vw }
 }
+
+.identity { display:flex; gap:20px; align-items:center }
+.portrait { width:clamp(82px,8vw,114px); aspect-ratio:1; border-radius:50%; overflow:hidden; flex:none }
+.portrait img { display:block; width:155%; height:auto; transform:translate(-17.75%,-7%) }
+.contact-column { min-width:0 }
+.cover { display:block; width:100%; height:auto; margin-top:22px }
+@media(max-width:400px) {
+  .identity { gap:12px }
+  .location { gap:6px; font-size:12px }
+}
