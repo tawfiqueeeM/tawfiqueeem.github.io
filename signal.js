@@ -3,6 +3,8 @@ const ctx = canvas.getContext('2d');
 const slider = document.querySelector('#frequency');
 const readout = document.querySelector('output');
 const toggle = document.querySelector('#toggle');
+const theme = matchMedia('(prefers-color-scheme: dark)');
+theme.addEventListener('change', draw);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let running = !reduced.matches, visible = true, phase = 0, last = 0, frame;
 
@@ -25,7 +27,7 @@ function draw() {
   ctx.scale(0.91, 0.84);
   ctx.rotate(-0.45);
   ctx.lineWidth = 1.35;
-  ctx.strokeStyle = 'rgba(246,69,10,0.88)';
+  ctx.strokeStyle = theme.matches ? '#e9cb8ecc' : '#8a6429cc';
   for (let i = 0; i < 210; i++) {
     const t = 2 * PI * i / 210;
     const angle = slider.valueAsNumber * t + phase;
@@ -73,3 +75,27 @@ document.querySelector('#reset').onclick = () => {
   slider.oninput();
 };
 sync();
+
+// Highlight the section in view, including the profile's learning panel.
+const navigation = [...document.querySelectorAll('.site-nav a')];
+const sections = navigation.map(link => document.querySelector(link.hash));
+let active;
+function updateNav() {
+  let current = 0;
+  sections.forEach((section, i) => {
+    if (section.getBoundingClientRect().top <= innerHeight * .28) current = i;
+  });
+  if (scrollY < 5) current = 0;
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+  if (atEnd) current = 7;
+  if (current === 7 && sections[6].getBoundingClientRect().top >= -10 &&
+      (location.hash === '#education' || (!atEnd && location.hash !== '#contact'))) current = 6;
+  if (current === active) return;
+  active = current;
+  for (const link of navigation) link.removeAttribute('aria-current');
+  navigation[current].setAttribute('aria-current','location');
+}
+addEventListener('scroll', updateNav, {passive:true});
+addEventListener('resize', updateNav);
+addEventListener('hashchange', updateNav);
+updateNav();
