@@ -109,9 +109,9 @@ h3 { font-size:clamp(25px,2vw,32px); line-height:1.12; letter-spacing:-.042em; t
 }
 @media(max-width:560px) {
   .site-nav { display:contents }
-  .header-inner { display:grid; grid-template-columns:repeat(4,auto); gap:18px 5px }
+  .header-inner { display:grid; grid-template-columns:repeat(5,auto); gap:18px 5px }
   .brand { grid-column:1/4 }
-  .nav-cta { grid-column:4; grid-row:1; justify-self:end }
+  .nav-cta { grid-column:4/6; grid-row:1; justify-self:end }
   .site-nav a:not(.nav-cta) { grid-row:2 }
   .cta-group { font-size:14px; justify-content:space-between; gap:8px }
   .btn-primary { padding:11px 14px }
@@ -137,4 +137,33 @@ h3 { font-size:clamp(25px,2vw,32px); line-height:1.12; letter-spacing:-.042em; t
 @media(max-width:400px) {
   .identity { gap:12px }
   .location { gap:6px; font-size:12px }
+}
+
+#posts .container { position:relative }
+.post-controls:not([hidden]) { display:flex; gap:14px; align-items:center; position:absolute; right:0; top:74px }
+.post-controls button { border-color:#908f86; font-size:20px }
+.post-controls .auto { border-radius:22px; width:78px; font-size:14px }
+.slides { display:grid; gap:16px }
+.slides.ready article { grid-area:1/1; visibility:hidden; opacity:0 }
+.slides.ready article.current { visibility:visible; opacity:1 }
+@media(prefers-reduced-motion:no-preference) {
+  .slides.ready article.current { transition:opacity .35s ease }
+}
+.post-link { display:grid; height:100%; grid-template-columns:30% 1fr; gap:6%; align-items:center; padding:4%; background:#ebe9df; touch-action:pan-y pinch-zoom }
+.post-link svg { width:100%; max-width:275px; justify-self:center; color:#cf420d; background:radial-gradient(#29291935 .8px, transparent 1px) center / 16px 16px }
+.post-link h3 { margin-top:10px; font-size:clamp(30px,3vw,46px) }
+.post-link span { display:inline-block; margin-top:22px; font-weight:bold }
+.post-link:hover { text-decoration:none }
+.post-link:hover span { text-decoration:underline; text-underline-offset:5px }
+@media(max-width:1000px) {
+  #posts .section-header { margin-bottom:22px }
+  .post-controls:not([hidden]) { position:static; margin-bottom:20px }
+}
+@media(max-width:680px) {
+  .post-link { display:block; padding:22px }
+  .post-link svg { width:110px; margin-bottom:12px }
+  .site-nav { gap:10px }
+}
+@media(max-width:560px) {
+  .site-nav { font-size:clamp(11px,3.3vw,14px) }
 }
