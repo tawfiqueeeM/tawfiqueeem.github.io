@@ -173,3 +173,21 @@ h3 { font-size:clamp(25px,2vw,32px); line-height:1.12; letter-spacing:-.042em; t
 @media(max-width:560px) {
   .site-nav { font-size:clamp(11px,3.3vw,14px) }
 }
+
+.streak-photo { background:#ff9600 }
+.duo { margin-top:22px; padding:clamp(18px,2vw,32px); background:#e5efcf; border-top:4px solid #506a21 }
+.duo .label { color:#40551e }
+.duo h4 { margin:12px 0; font-size:clamp(28px,2.6vw,40px); line-height:1.1; letter-spacing:-.05em }
+.duo [lang] { font-style:italic }
+.duo dl { display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px; padding:16px 0; margin:20px 0; border-block:1px solid #a6b68b }
+.duo dl div { display:flex; flex-direction:column-reverse; justify-content:end }
+.duo dt { font:bold 12px/1.4 var(--mono) }
+.duo dd { font-size:clamp(24px,2.3vw,36px); font-weight:bold; letter-spacing:-.05em; line-height:1.25 }
+.duo a { display:inline-block; font-size:14px; font-weight:bold }
+.duo .btn-primary { margin-right:14px; padding:11px 15px }
+.duo .text-link { padding:10px 0 }
+@media(max-width:460px) {
+  .duo dl { gap:8px }
+  .duo dt { max-width:10ch }
+  .duo dl div { justify-content:flex-end }
+}
