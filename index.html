@@ -8,92 +8,105 @@
     name="description"
     content="Engineering portfolio of Sheikh Tawfique Elahi — Electrical, Automation & Control Systems Engineer in Oslo, Norway. Industrial automation, PLC/SCADA, virtual sensing, and 3D digital twins."
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=signal" />
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Sheikh Tawfique Elahi home">
-        <span class="brand-mark" aria-hidden="true">STE</span>
-        <span class="brand-name">Sheikh Tawfique Elahi</span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 46 32" width="46" height="32" fill="none" stroke="currentColor" stroke-width="5"><path d="M1 25 11 7 21 25 31 7 41 25"/></svg></span>
+        <span class="brand-name">STE</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
-        <a href="#contact" class="nav-cta">Contact</a>
+        <a href="#contact" class="nav-cta">Contact ↗</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <!-- Hero -->
-    <section id="top" class="hero">
-      <div class="container hero-inner">
-        <p class="hero-meta">
-          <span class="meta-dot" aria-hidden="true"></span>
-          Oslo, Norway &bull; NOKUT Recognized B.Tech &bull; MSc Robotics &amp; Control
-        </p>
-        <h1>Sheikh Tawfique Elahi</h1>
-        <p class="hero-role">Electrical, Automation &amp; Control Systems Engineer</p>
-        <p class="hero-summary">
-          Designing industrial control architectures, PLC/SCADA systems, and physics-grounded
-          digital twins. Combining hands-on electrical commissioning with MSc research in
-          virtual sensing and real-time process optimization.
-        </p>
+    <section class="hero container">
+      <div class="intro">
+        <p class="label location"><i></i> Oslo, Norway <time id="oslo"></time></p>
+        <h1>Sheikh<br>Tawfique Elahi<span>.</span></h1>
+        <p class="role">Electrical, Automation &amp; Control Systems Engineer</p>
+        <p class="summary">I helped a tea factory in Bangladesh scale production from 100 to 1,000 kg a month. Now I’m studying how much we can learn about a biogas reactor from the sensors it already has.</p>
         <div class="cta-group">
-          <a
-            class="btn btn-primary"
-            href="https://tawfiqueeem.github.io/PanchaRupa/demos/virtual-factory/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Launch 3D Virtual Factory
-            <span aria-hidden="true">&rarr;</span>
-          </a>
-          <a
-            class="btn btn-secondary"
-            href="https://github.com/tawfiqueeeM"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-          <a
-            class="btn btn-secondary"
-            href="https://linkedin.com/in/stelahi"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn
-          </a>
+          <a class="btn btn-primary" href="#projects">Explore work ↓</a>
+          <a href="https://github.com/tawfiqueeeM" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://linkedin.com/in/stelahi" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
       </div>
+      <figure id="instrument" aria-label="Interactive parametric waveform">
+        <div class="plot">
+          <canvas aria-label="Orange loops traced along a twisting wave">Parametric wave study</canvas>
+          <span class="cross">+</span><span class="cross">+</span><span class="cross">+</span><span class="cross">+</span>
+        </div>
+        <figcaption>
+          <button id="toggle" aria-label="Pause animation" type="button">Ⅱ</button>
+          <label for="frequency">Frequency</label>
+          <input id="frequency" type="range" min="1" max="8" value="3" step="1">
+          <output for="frequency">3×</output>
+          <button id="reset" type="button" aria-label="Reset waveform" title="Reset waveform">↺</button>
+        </figcaption>
+      </figure>
     </section>
 
-    <!-- Featured Projects -->
+    <!-- Selected work -->
     <section id="projects" class="section">
       <div class="container">
         <div class="section-header">
-          <p class="section-eyebrow">Selected Engineering Work</p>
-          <h2>Featured Projects</h2>
+          <p class="section-eyebrow">01 / Projects</p>
+          <h2>Selected work</h2>
         </div>
 
         <!-- Flagship Card -->
         <article class="card card-flagship">
           <div class="flagship-top">
-            <span class="badge badge-accent">Flagship Digital Twin</span>
-            <span class="badge badge-neutral">Three.js &bull; Discrete-Event &amp; Control Simulation</span>
+            <span class="badge badge-accent">Industrial automation</span>
+            <span class="badge badge-neutral">Three.js / IEC 61131-3</span>
           </div>
+          <a class="factory" href="https://tawfiqueeem.github.io/PanchaRupa/demos/virtual-factory/" target="_blank" rel="noopener noreferrer" aria-label="Open the PanchaRupa 3D factory">
+            <svg viewBox="0 0 420 260" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+              <defs>
+                <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0V5" stroke="#b75c2a"/></pattern>
+                <g id="room" fill="#20211e">
+                  <path d="M0 0 65 -32 130 0 65 32Z" fill="#423125"/>
+                  <path d="M0 0V36L65 68V32Z"/>
+                  <path d="M65 32V68L130 36V0Z" fill="#2a2924"/>
+                  <path d="M0 0V36L65 68V32Z" fill="url(#hatch)"/>
+                  <path d="M0 0V-24L65 -56V-32M0 -24 65 8 130 -24 65 -56M65 8V32M130 -24V0" stroke-dasharray="3 3"/>
+                </g>
+                <g id="tank" fill="#20211e">
+                  <path d="M-16 0V-36H16V0A16 7 0 0 1 -16 0Z"/>
+                  <ellipse cy="-36" rx="16" ry="7" fill="#ff833e"/>
+                  <path d="M-16 -9a16 7 0 0 0 32 0M-16 -28a16 7 0 0 0 32 0M-10 -30V-5"/>
+                </g>
+              </defs>
+              <path d="M15 95 210 0 405 95 210 192Z M15 155 210 250 405 155" stroke-dasharray="3 6" opacity=".6"/>
+              <g stroke-width="1.5">
+                <use href="#room" x="145" y="65"/><use href="#room" x="80" y="97"/>
+                <use href="#room" x="210" y="97"/><use href="#room" x="15" y="129"/>
+                <use href="#room" x="275" y="129"/><use href="#room" x="210" y="161"/>
+                <use href="#tank" x="210" y="62"/><use href="#tank" x="270" y="96"/>
+                <use href="#tank" x="305" y="152"/><use href="#tank" x="267" y="170"/>
+                <path d="M65 136 178 80 194 88 81 144Z M65 136V143L81 151 194 95V88M81 144V151" fill="#20211e"/>
+                <path d="M75 131 91 139M85 126 101 134M95 121 111 129M105 116 121 124M115 111 131 119M125 106 141 114M135 101 151 109M145 96 161 104M155 91 171 99M165 86 181 94"/>
+                <path d="M210 26V14L270 44V60M270 44 340 79V126L305 108V116M340 126 355 118" stroke-width="4"/>
+              </g>
+            </svg>
+          </a>
           <h3>PanchaRupa Virtual Tea Factory</h3>
           <p class="card-desc">
-            Interactive 6-room L-shaped 3D digital twin and throughput optimization model featuring
-            strict single-source (XOR) Green/Golden Tea batch priority routing, ATEX Zone 22 thermal
-            drying interlocks, pre-packaging vibratory/optical quality sorting (RJ-01), and a
-            portable IEC 61131-3 architecture mapped across Siemens, ABB, Beckhoff, and Rockwell.
+            I turned the six rooms of PanchaRupa’s tea factory into a working 3D model.
+            Follow a batch of green or golden tea through the line, see how the dryer’s
+            ATEX Zone 22 interlocks work, or switch between four PLC platforms to compare the controls.
           </p>
 
           <dl class="metrics-grid" aria-label="Key project metrics">
@@ -118,7 +131,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              Launch 3D Digital Twin
+              Launch 3D factory ↗
             </a>
             <a
               class="btn btn-secondary btn-sm"
@@ -146,7 +159,7 @@
             </a>
           </div>
 
-          <div class="vendor-links-row" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.75rem; padding-top:0.75rem; border-top:1px solid var(--border);">
+          <div class="vendor-links-row">
             <a
               class="btn btn-ghost btn-sm"
               href="https://tawfiqueeem.github.io/PanchaRupa/demos/virtual-factory/?vendor=siemens"
@@ -191,9 +204,9 @@
             </div>
             <h3>Soft-Sensor Feasibility for Anaerobic Digestion at Veas: Sparse Chemistry, Methane Baselines, and Audited Historical Reconstruction.</h3>
             <p class="card-desc">
-              Developing soft-sensor estimation models for wastewater biogas reactors to infer
-              hard-to-measure process states from inline instrumentation, supporting robust
-              monitoring and control in industrial bioprocessing.
+              Lab results arrive much less often than sensor readings. At Veas, I’m testing
+              how well those readings can estimate reactor chemistry between samples and
+              how methane predictions compare with simple baselines.
             </p>
             <ul class="tag-list" aria-label="Technologies and domain">
               <li>Process Control</li>
@@ -209,9 +222,8 @@
             </div>
             <h3>MPPT Solar PV System Design &amp; Bat Algorithm</h3>
             <p class="card-desc">
-              Published research applying bio-inspired Bat Algorithm optimization to Maximum Power
-              Point Tracking (MPPT) under partial shading conditions, modeled and validated in
-              MATLAB/Simulink.
+              When part of a solar array falls into shade, its power curve can have several peaks.
+              I used MATLAB/Simulink to test how the Bat Algorithm finds the highest one.
             </p>
             <div class="card-footer-link">
               <a
@@ -228,11 +240,11 @@
       </div>
     </section>
 
-    <!-- Experience Timeline -->
+    <!-- Where I’ve worked -->
     <section id="experience" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <p class="section-eyebrow">Career &amp; Field Background</p>
+          <p class="section-eyebrow">02 / Experience</p>
           <h2>Experience Timeline</h2>
         </div>
 
@@ -294,8 +306,8 @@
     <section id="skills" class="section">
       <div class="container">
         <div class="section-header">
-          <p class="section-eyebrow">Technical Toolkit</p>
-          <h2>Skills, Standards &amp; Certifications</h2>
+          <p class="section-eyebrow">03 / Skills</p>
+          <h2>Tools &amp; credentials</h2>
         </div>
 
         <div class="skills-grid">
@@ -351,7 +363,7 @@
       <div class="container two-col">
         <div>
           <div class="section-header">
-            <p class="section-eyebrow">Academic Credentials</p>
+            <p class="section-eyebrow">04 / Education</p>
             <h2>Education</h2>
           </div>
 
@@ -396,8 +408,8 @@
 
         <div id="contact">
           <div class="section-header">
-            <p class="section-eyebrow">Get in Touch</p>
-            <h2>Contact</h2>
+            <p class="section-eyebrow">05 / Contact</p>
+            <h2>Get in touch</h2>
           </div>
 
           <div class="card contact-card">
@@ -447,5 +459,6 @@
       </p>
     </div>
   </footer>
+  <script src="signal.js"></script>
 </body>
 </html>
