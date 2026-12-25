@@ -59,3 +59,21 @@ h2{font-size:clamp(32px,3.6vw,54px)}
 #contact{padding:22px}.timeline{padding-left:20px;margin-left:6px}.timeline-item:before{left:-33px}
 }
 @media(max-width:760px){.show h1{font-size:9.2vw}}
+
+.show{background:#f5f5f7;padding:clamp(32px,4vw,66px) 0 0}
+.focus{color:#58585e;font-size:clamp(14px,1.26vw,19px);padding:0 12px}
+.show nav{margin:18px auto 0;font-size:clamp(17px,1.4vw,21px)}
+.panorama{display:block;width:min(100%,1550px);height:auto;margin:auto;mask-image:linear-gradient(transparent,#000 15% 85%,transparent),linear-gradient(90deg,transparent,#000 2% 99%,transparent);mask-composite:intersect}
+#work.showcase-links{display:grid;grid-template-columns:repeat(3,1fr);max-width:1480px;padding:28px 0}
+.showcase-links a{text-align:center;color:#06c;font-size:16px;padding:10px}
+.showcase-links strong{display:block;font-size:clamp(21px,2vw,30px);color:#1d1d1f;margin-bottom:4px}
+.showcase-links a+a{border-left:1px solid #dedee2}
+#work.showcase-links a:hover strong{color:#06c}
+@media(max-width:700px){
+.focus{font-size:clamp(12px,3.4vw,15px)}
+.panorama{margin-top:12px}
+#work.showcase-links{grid-template-columns:1fr;padding:4px 18px}
+.showcase-links a{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:right;font-size:13px;padding:18px 0}
+.showcase-links strong{text-align:left;font-size:17px;margin:0}
+.showcase-links a+a{border:0;border-top:1px solid #dedee2}
+}

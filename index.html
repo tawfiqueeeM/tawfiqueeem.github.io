@@ -11,7 +11,7 @@
     content="Engineering portfolio of Sheikh Tawfique Elahi — Electrical, Automation & Control Systems Engineer in Oslo, Norway. Industrial automation, PLC/SCADA, virtual sensing, and 3D digital twins."
   />
   <link rel="stylesheet" href="styles.css?v=trail" />
-<link rel="stylesheet" href="showcase.css"></head>
+<link rel="stylesheet" href="showcase.css?v=panorama1"></head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
 
@@ -30,19 +30,18 @@
   </defs></svg>
 <header class="mast"><a href="#top">Sheikh Tawfique Elahi</a><nav><a href="#work">Work</a><a href="#research">Research</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
 <main id="main">
-<section class="show">
+<section class="show" aria-label="Engineering portfolio">
 <h1>Automation &amp; Control</h1>
 <p>Electrical engineer based in Oslo, Norway.</p>
-<nav><a href="#projects">Explore work ›</a><a href="#about">About me ›</a></nav>
-<a id="work" href="https://tawfiqueeem.github.io/PanchaRupa/demos/virtual-factory/">
-<span class="plant" role="img" aria-label="Concept rendering of a tea processing line with conveyors and a rotary dryer"></span>
-<strong>PanchaRupa factory</strong><span>Explore the factory ›</span></a>
+<div class="focus">Industrial automation · Digital twins · Intelligent sensing</div>
+<nav><a href="#work">Explore my work ›</a><a href="#about">About me ›</a></nav>
+<img class="panorama" src="engineering.webp" width="2243" height="701" fetchpriority="high" alt="Concept illustration of a tea dryer and conveyor, biogas digesters and an articulated robotic arm">
 </section>
-<div class="features">
-<a href="#research"><strong>Veas biogas research</strong>Explore the thesis ›</a>
-<a href="#robotics"><strong>Robotics</strong>View my studies ›</a>
-</div>
-<p class="note">Illustrations are conceptual.</p>
+<nav id="work" class="showcase-links" aria-label="Featured projects">
+<a href="#factory"><strong>PanchaRupa Factory</strong>Explore the digital twin ›</a>
+<a href="#research"><strong>Biogas Research</strong>Explore the thesis ›</a>
+<a href="#humanmotion"><strong>HumanMotion</strong>Explore motion tracking ›</a>
+</nav>
 <section class="bio container" id="about"><img loading="lazy" src="portrait.jpg" alt="Sheikh Tawfique Elahi" width="110" height="110"><div><h2>About me</h2><p class="summary">I helped a tea factory in Bangladesh scale production from 100 to 1,000 kg a month. Now I’m studying how much we can learn about a biogas reactor from the sensors it already has.</p>
         
 <p>Oslo · <time id="oslo"></time> · <a id="duolingo" href="https://www.duolingo.com/profile/SheikhTawfique">Norwegian (B1)</a></p>
@@ -54,7 +53,7 @@
         </div>
 
         <!-- Flagship Card -->
-        <article class="card card-flagship">
+        <article id="factory" class="card card-flagship">
           <div class="flagship-top">
             <span class="badge badge-accent">Industrial automation</span>
             <span class="badge badge-neutral">Three.js / IEC 61131-3</span>
@@ -201,6 +200,14 @@
               <li>Python</li>
               <li>Biogas / SCADA</li>
             </ul>
+          </article>
+
+          <article id="humanmotion" class="card">
+            <div class="card-meta"><span class="badge badge-neutral">Independent research</span><span class="badge badge-accent">Simulation</span></div>
+            <h3>HumanMotion</h3>
+            <p class="card-desc">How well can we track an elbow when a camera loses sight of the wrist? I combined simulated camera and inertial measurements to estimate elbow angles, then tested how delays, missing frames and sensor drift affected accuracy.</p>
+            <p class="card-desc">Across 20 simulated trials with a 250 ms camera delay, the estimator averaged 6.31° of absolute error. It improved on one baseline, while the comparison with the other was inconclusive.</p>
+            <ul class="tag-list"><li>Sensor fusion</li><li>Kalman filtering</li><li>Python</li></ul>
           </article>
 
           <article class="card">
