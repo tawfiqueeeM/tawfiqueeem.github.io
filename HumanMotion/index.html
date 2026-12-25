@@ -1,0 +1,38 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>HumanMotion · Sheikh Tawfique Elahi</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1060px,92%);font:17px/1.5 system-ui;color:#181b22}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:22px 0;font-size:14px}header{border-bottom:1px solid #ddd}a{color:#065dbc;text-decoration:none}a:hover{text-decoration:underline}h1,h2{letter-spacing:-.06em;line-height:1.06}h1{font-size:clamp(45px,8vw,90px);margin:45px 0 10px}h2{font-size:36px;margin:48px 0 16px}p{max-width:710px;color:#505967}main>p:first-of-type{font-size:clamp(18px,2vw,23px);margin:0 0 30px}.panel{background:#f4f6f9;padding:clamp(14px,3vw,32px);border-radius:24px}button{background:white;border:1px solid #d9dfe7;border-radius:30px;padding:10px 14px;font:inherit;cursor:pointer;color:#223}button[aria-pressed=true],#play{background:#065ec9;color:white;border-color:#065ec9}nav{gap:4px;font-size:14px}.grid{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:2%}svg{width:100%;display:block}.stats{font-size:14px;color:#425069;font-variant-numeric:tabular-nums}.stats b{display:block;font-size:clamp(20px,3vw,32px);color:#181b22;letter-spacing:-.05em}.controls{display:flex;align-items:center;gap:14px;margin-top:18px}input{width:100%;min-width:0;accent-color:#065ec9}output{white-space:nowrap;font-variant-numeric:tabular-nums}small{display:block;margin-top:14px;color:#586577}section{border-bottom:1px solid #ddd;padding-bottom:24px}li{padding:6px}#play{min-width:90px}@media(max-width:670px){.grid{display:block}.grid svg:first-child{height:210px}nav button{padding:9px;font-size:13px}.stats{font-size:12px}.stats b{font-size:20px}.controls{gap:8px}}
+</style>
+<header><a href="/">‹ Sheikh Tawfique Elahi</a><a href="#results">Study findings ↓</a></header>
+<main><h1>HumanMotion</h1><p>Can we track an elbow when the camera loses sight of the wrist? Explore ten seconds of simulated motion using a camera and two inertial sensors.</p>
+<div class=panel>
+<div class=row><b>Elbow tracking</b><nav aria-label="Simulation scenario" id=modes></nav></div>
+<div class=grid>
+<svg viewBox="0 0 320 300" role=img aria-label="Side view of upper arm and moving forearm"><circle cx="148" cy="161" r="115" fill="none" stroke="#d6dce5" stroke-dasharray="3 5"/><path d="M148 40V161" stroke="#202c42" stroke-width="28" stroke-linecap="round"/><path id=actual stroke="#647287" stroke-width="6" stroke-dasharray="5 4"/><path id=arm stroke="#0872e4" stroke-width="21" stroke-linecap="round"/><circle cx="148" cy="161" r="13" fill="white" stroke="#202c42" stroke-width="6"/><circle cx="148" cy="40" r="6" fill="white"/><circle id=hand r="6" fill="white"/></svg>
+<div><svg viewBox="0 0 600 235" role=img aria-label="Elbow flexion in degrees over ten seconds"><g id=lines></g><polyline id=truth fill=none stroke="#647287" stroke-width="3" stroke-dasharray="6 4"/><polyline id=estimate fill=none stroke="#0872e4" stroke-width="3"/><path id=cursor stroke="#172338" stroke-width="2"/></svg>
+<div class=row style="font-size:14px"><b style="color:#065ec9">━ Fused estimate</b><span>┄ Simulated reference</span></div></div></div>
+<div class="row stats"><span>Estimate<b id=deg></b></span><span>Absolute error<b id=err></b></span><span>10 s mean error<b id=mae></b></span></div>
+<div class=controls><button id=play>Play</button><input type=range min=0 max=999 value=0 id=slider aria-label="Time in hundredths of a second"><output id=time></output></div>
+<small id=desc></small></div>
+<small>Recorded simulation replay · Development seed 100 · 100 Hz estimator · 20 Hz camera. Each trace shows one trial.</small>
+<section id=results><h2>What the simulations showed</h2><p>In 20 separate trials with 250 ms of camera delay, the estimator averaged <b>6.31° of absolute error</b>. It reduced error by 0.83° compared with the second baseline. The comparison with the first baseline was inconclusive.</p>
+<p>Delay estimation improved across all four conditions. Recovery was mixed. With packet loss and spikes, 10 of 132 events remained unresolved before the next spike or the end of the recording, compared with 7 for the second baseline.</p>
+<p>The movement classifier scored 0.925 macro F1 across 40 simulated recordings. These trials varied sensor noise on fixed movement patterns. Performance on people remains untested.</p></section>
+<section><h2>Seven connected studies</h2><ol><li>Visual and inertial elbow angle fusion</li><li>Two-link arm kinematics and calibration</li><li>Camera perspective and depth uncertainty</li><li>Dual inertial sensor orientation tracking</li><li>Fault rejection and delayed measurements</li><li>Smooth and interrupted movement classification</li><li>Integrated motion monitoring and bounded replay</li></ol></section></main>
+<footer>Sheikh Tawfique Elahi · Oslo, Norway<a href="/">Return to portfolio ›</a></footer>
+<script src="data.js"></script><script>
+const el=id=>document.getElementById(id),slider=el('slider'),play=el('play'),x=i=>48+i*530/999,y=v=>204-v*1.47;
+let rows,raf,start;
+for(let v of [0,40,80,120])el('lines').innerHTML+='<path stroke="#d5dce5" d="M48 '+y(v)+'h530"/><text fill="#526077" y="'+(y(v)+5)+'">'+v+'°</text>';
+for(let i=0;i<=10;i+=2)el('lines').innerHTML+='<text fill="#526077" text-anchor="middle" x="'+x(i*99.9)+'" y="229">'+i+'s</text>';
+function draw(){const i=+slider.value,[a,b]=rows[i];for(const [id,v] of [['actual',a],['arm',b]]){const r=v*Math.PI/180,u=148+115*Math.sin(r),w=161+115*Math.cos(r);el(id).setAttribute('d','M148 161L'+u+' '+w);if(id==='arm'){el('hand').setAttribute('cx',u);el('hand').setAttribute('cy',w)}}
+el('cursor').setAttribute('d','M'+x(i)+' 15V204');el('time').textContent=(i/100).toFixed(2)+' s';el('deg').textContent=b.toFixed(1)+'°';el('err').textContent=Math.abs(a-b).toFixed(1)+'°'}
+function stop(){cancelAnimationFrame(raf);raf=0;play.textContent='Play'}
+function tick(t){slider.value=Math.min(999,Math.floor((t-start)/10));draw();if(+slider.value===999)stop();else raf=requestAnimationFrame(tick)}
+play.onclick=()=>{if(raf)return stop();if(+slider.value===999)slider.value=0;start=performance.now()-slider.value*10;play.textContent='Pause';raf=requestAnimationFrame(tick)};
+slider.oninput=()=>{stop();draw()};
+Object.keys(trials).forEach((name,j)=>{const btn=document.createElement('button');btn.textContent=name;el('modes').append(btn);btn.onclick=()=>{stop();rows=trials[name];for(const b of el('modes').children)b.setAttribute('aria-pressed',b===btn);
+['truth','estimate'].forEach((id,k)=>el(id).setAttribute('points',rows.map((r,i)=>x(i)+','+y(r[k])).join(' ')));
+el('mae').textContent=(rows.reduce((s,r)=>s+Math.abs(r[0]-r[1]),0)/rows.length).toFixed(2)+'°';
+el('desc').textContent=['No added camera delay, dropouts or spikes.','50 ms delay, 20% dropout probability and 5% spike probability.','250 ms delay, 10% dropout probability and 3% spike probability.'][j];draw()}});
+el('modes').firstChild.click()
+</script></html>
