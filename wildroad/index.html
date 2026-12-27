@@ -17,7 +17,7 @@ button,select{font:inherit;letter-spacing:inherit;border:0;background:#ebebef;bo
 .strip .b-YELLOW{background:#ffe083;color:#422f03!important}.strip .b-RED{background:#bf2525}
 canvas{display:block;width:100%;height:auto}
 nav{padding:15px 18px;flex-wrap:wrap}nav label{display:flex;align-items:center;gap:10px;flex:auto;justify-content:center}#vehSpeed{width:clamp(88px,14vw,200px)!important}#vVehSpeed{color:#1d1d1f!important;min-width:78px}
-.cols-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.cols-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:20px 0}
 .arm-card{min-width:0;padding:18px}.arm-title{font-weight:600;font-size:17px;letter-spacing:-.5px}.arm-head{height:26px;margin-bottom:14px}
 .outcome-badge{color:#087747;background:#e2f7ee;padding:5px 8px;border-radius:18px;font-size:12px}.o-bad{color:#b31e24;background:#ffefee}
 .arm-canvas{border-radius:12px}.arm-metrics>div:first-child{display:flex;justify-content:space-between;align-items:center;margin:14px 0 5px;color:#696970;font-size:13px}.v{font-weight:600;font-size:18px;color:#222}.arm-explain{font-size:13px;color:#636368;line-height:1.4}
@@ -109,7 +109,6 @@ dialog{width:min(520px,95%);padding:24px;border:none;border-radius:24px;color:in
   </div>
 
   <div class="tb-group">
-    <label class="inline"><input type="checkbox" id="chkRadioPlusLights" /> Radio + Lights</label>
     <label class="inline"><input type="checkbox" id="chkReducedMotion" /> Reduced Motion</label>
     <button class="sec" id="btnAdvToggle">⚙ Advanced</button>
   </div>
@@ -152,7 +151,6 @@ dialog{width:min(520px,95%);padding:24px;border:none;border-radius:24px;color:in
     <canvas id="camCanvas" width="1280" height="270"></canvas>
   </div>
 
-  <!-- BOTTOM: THREE EQUAL SYNCHRONIZED COLUMNS -->
   <div class="cols-grid">
     <div class="arm-card" id="card_static">
       <div class="arm-head">
@@ -186,21 +184,6 @@ dialog{width:min(520px,95%);padding:24px;border:none;border-radius:24px;color:in
       <div class="arm-explain" id="exp_lights">Awaiting run...</div>
     </div>
 
-    <div class="arm-card" id="card_radio">
-      <div class="arm-head">
-        <span class="arm-title" id="radioColTitle">In-car radio</span>
-        <span class="outcome-badge o-wait" id="badge_radio">⏳ RUNNING</span>
-      </div>
-      <canvas class="arm-canvas" id="cv_radio" width="420" height="126"></canvas>
-      <div class="hud" id="hud_radio">In-Car Receiver — Standby</div>
-      <div class="arm-metrics">
-        <div><span>Speed:</span><span class="v" id="m_radio_spd">—</span></div>
-        <div><span>Receipt:</span><span class="v" id="m_radio_rcpt">—</span></div>
-        <div><span>Impact Spd:</span><span class="v" id="m_radio_imp">—</span></div>
-        <div><span>Dist:</span><span class="v" id="m_radio_x">—</span></div>
-      </div>
-      <div class="arm-explain" id="exp_radio">Awaiting run...</div>
-    </div>
   </div>
 </div>
 
@@ -277,7 +260,6 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
       reactTime: parseFloat(document.getElementById("reactTime").value),
       friction: parseFloat(document.getElementById("friction").value),
       compliance: parseFloat(document.getElementById("compliance").value),
-      radioPlusLights: document.getElementById("chkRadioPlusLights").checked,
       reducedMotion: document.getElementById("chkReducedMotion").checked,
       camPhase: camPhase,
       seed: currentSeed
@@ -298,8 +280,6 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     document.getElementById("vFric").textContent = parseFloat(document.getElementById("friction").value).toFixed(2);
     document.getElementById("vComp").textContent = Math.round(parseFloat(document.getElementById("compliance").value) * 100) + "%";
     document.getElementById("seedLabel").textContent = "Seed: " + currentSeed;
-    document.getElementById("radioColTitle").textContent = document.getElementById("chkRadioPlusLights").checked
-      ? "Radio + lights" : "In-car radio";
   }
 
   function getBeacons(spacing) {
@@ -439,7 +419,6 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
         baseline: mkArm("baseline"),
         static: mkArm("static"),
         lights: mkArm("lights"),
-        radio: mkArm("radio")
       }
     };
   }
@@ -538,7 +517,7 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     const onRoadNow = ents.some(e => e.onRoad);
     const inLaneNow = ents.some(e => e.inLane);
 
-    for (const key of ["baseline", "static", "lights", "radio"]) {
+    for (const key of ["baseline", "static", "lights"]) {
       const a = simState.arms[key];
       if (a.done) continue;
       const vInit = p.vehSpeedKmh / 3.6;
@@ -556,12 +535,9 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
       let seen = "OFF";
       let src = "";
       if (simState.complianceOk && (bState === "YELLOW" || bState === "RED")) {
-        if (key === "lights" || (key === "radio" && p.radioPlusLights)) {
+        if (key === "lights") {
           const aheadIdx = simState.beacons.findIndex(bx => bx >= a.x && (bx - a.x) <= BEACON_SIGHT_RANGE);
           if (aheadIdx >= 0) { seen = bState; src = `Beacon #${aheadIdx + 1}`; }
-        }
-        if (key === "radio" && a.x < CROSSING_X) {
-          seen = bState; src = p.radioPlusLights ? (src || "In-Car Radio") : "In-Car Radio";
         }
       }
 
@@ -603,7 +579,7 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
       frozen = true; playing = false;
       document.getElementById("btnPlayPause").textContent = "Play";
       const baseCol = simState.arms.baseline.collision;
-      for (const key of ["static", "lights", "radio"]) {
+      for (const key of ["static", "lights"]) {
         const a = simState.arms[key];
         if (a.collision) {
           a.outcome = "COLLISION"; a.explain = `Lane overlap at ${a.impactSpeed} km/h.`;
@@ -750,8 +726,7 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     ctx.fillStyle = "#f59e0b";
     ctx.beginPath(); ctx.moveTo(sx, 14); ctx.lineTo(sx - 7, 29); ctx.lineTo(sx + 7, 29); ctx.closePath(); ctx.fill();
 
-    // Distributed beacons on lights (and radio+lights)
-    if (key === "lights" || (key === "radio" && p.radioPlusLights)) {
+    if (key === "lights") {
       const pulse = p.reducedMotion ? 1 : (0.55 + 0.45 * Math.sin(simT * 8));
       for (const bx of simState.beacons) {
         const px = toPx(bx);
@@ -793,9 +768,6 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     if (key === "lights") {
       hud.textContent = a.receiptState === "RED" ? `RED FLASHING (${a.receiptSrc})` : a.receiptState === "YELLOW" ? `YELLOW ADVISORY (${a.receiptSrc})` : `Beacons (${p.spacing}m spacing) — ${bState}`;
       hud.className = `hud ${a.receiptState === "RED" ? "red" : a.receiptState === "YELLOW" ? "yellow" : ""}`;
-    } else if (key === "radio") {
-      hud.textContent = a.receiptState === "RED" ? `IN-CAR CRITICAL: ${a.receiptSrc}` : a.receiptState === "YELLOW" ? `IN-CAR ADVISORY: ${a.receiptSrc}` : "In-Car Receiver — Standby";
-      hud.className = `hud ${a.receiptState === "RED" ? "red" : a.receiptState === "YELLOW" ? "yellow" : ""}`;
     }
 
     const badge = document.getElementById(`badge_${key}`);
@@ -820,10 +792,9 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     renderCamera();
     renderArm("static", "cv_static");
     renderArm("lights", "cv_lights");
-    renderArm("radio", "cv_radio");
-    const outs = ["static", "lights", "radio"].map(k => simState.arms[k].outcome);
+    const outs = ["static", "lights"].map(k => simState.arms[k].outcome);
     const div = new Set(outs).size > 1;
-    ["static", "lights", "radio"].forEach(k => document.getElementById(`card_${k}`).classList.toggle("diverged", div));
+    ["static", "lights"].forEach(k => document.getElementById(`card_${k}`).classList.toggle("diverged", div));
   }
 
   function startFresh(keepSeed = true) {
@@ -921,7 +892,7 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
   };
   document.getElementById("btnExportCsv").onclick = () => {
     const rows = ["arm,outcome,collision,receipt_src,receipt_t,impact_speed_kmh,final_x_m"];
-    for (const k of ["baseline","static","lights","radio"]) {
+    for (const k of ["baseline","static","lights"]) {
       const a = simState.arms[k];
       rows.push(`${k},${a.outcome},${a.collision},"${a.receiptSrc}",${a.receiptT ?? ""},${a.impactSpeed ?? ""},${a.x.toFixed(2)}`);
     }
