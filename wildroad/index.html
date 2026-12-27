@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>WildRoad AI Phase 3 — Synchronized Camera &amp; Warning Comparison Simulator</title>
+<title>WildRoad AI v4 — Predictive Animal Behaviour &amp; Distributed Flashing Lights</title>
 <style>
   :root {
     --bg: #0b1120;
@@ -14,7 +14,7 @@
     --muted: #94a3b8;
     --accent: #38bdf8;
     --ok: #22c55e;
-    --warn: #f59e0b;
+    --warn: #facc15;
     --bad: #ef4444;
   }
   * { box-sizing: border-box; }
@@ -26,223 +26,89 @@
     font-size: 13px;
   }
   .topbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 8px 14px;
-    background: #020617;
-    border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 8px 14px; background: #020617; border-bottom: 1px solid var(--border);
   }
-  .topbar-title { font-weight: 700; font-size: 0.98rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .topbar-title { font-weight: 700; font-size: 0.96rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .pill {
-    font-size: 0.68rem;
-    padding: 2px 7px;
-    border-radius: 4px;
-    font-weight: 600;
-    background: rgba(245, 158, 11, 0.16);
-    color: #fbbf24;
-    border: 1px solid rgba(245, 158, 11, 0.4);
+    font-size: 0.68rem; padding: 2px 7px; border-radius: 4px; font-weight: 600;
+    background: rgba(250, 204, 21, 0.14); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.4);
   }
-  .pill.pending {
-    background: rgba(56, 189, 248, 0.16);
-    color: #7dd3fc;
-    border-color: rgba(56, 189, 248, 0.45);
-    display: none;
-  }
+  .pill.pending { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45); display: none; }
   .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 14px;
-    background: var(--panel);
-    border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 14px;
+    background: var(--panel); border-bottom: 1px solid var(--border);
   }
-  .tb-group {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    flex-wrap: wrap;
-    padding-right: 8px;
-    border-right: 1px solid var(--border);
-  }
+  .tb-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; padding-right: 8px; border-right: 1px solid var(--border); }
   .tb-group:last-child { border-right: none; }
   button, select {
-    background: #2563eb;
-    color: #fff;
-    border: 1px solid transparent;
-    border-radius: 5px;
-    padding: 5px 9px;
-    font-size: 0.76rem;
-    font-weight: 600;
-    cursor: pointer;
+    background: #2563eb; color: #fff; border: 1px solid transparent; border-radius: 5px;
+    padding: 5px 8px; font-size: 0.75rem; font-weight: 600; cursor: pointer;
   }
   button:hover { background: #1d4ed8; }
   button.sec { background: #334155; }
   button.sec:hover { background: #475569; }
   button.warn { background: #d97706; }
-  button.warn:hover { background: #b45309; }
   button.bad { background: #dc2626; }
-  select { background: #0f172a; border-color: var(--border); color: var(--text); }
-  label.inline { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 0.75rem; white-space: nowrap; }
+  select { background: #0f172a; border-color: var(--border); color: var(--text); max-width: 190px; }
+  label.inline { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 0.74rem; white-space: nowrap; }
   input[type="range"] { accent-color: var(--accent); cursor: pointer; }
 
   .adv-drawer {
-    display: none;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: 8px;
-    padding: 10px 14px;
-    background: #0f172a;
-    border-bottom: 1px solid var(--border);
+    display: none; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 8px; padding: 10px 14px; background: #0f172a; border-bottom: 1px solid var(--border);
   }
   .adv-drawer.open { display: grid; }
-  .adv-item { display: flex; flex-direction: column; gap: 3px; font-size: 0.73rem; color: var(--muted); }
+  .adv-item { display: flex; flex-direction: column; gap: 3px; font-size: 0.72rem; color: var(--muted); }
   .adv-item .row { display: flex; justify-content: space-between; color: var(--text); font-weight: 600; }
 
-  .workspace {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 8px 12px;
-    max-width: 1650px;
-    margin: 0 auto;
-  }
-  /* TOP 42% CAMERA PANEL */
-  .cam-panel {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px;
-    position: relative;
-  }
-  .cam-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 6px;
-    font-size: 0.76rem;
-  }
-  .cam-badge {
-    background: rgba(56, 189, 248, 0.16);
-    color: #38bdf8;
-    border: 1px solid rgba(56, 189, 248, 0.45);
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-weight: 700;
-  }
-  .cam-stats { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .workspace { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px; max-width: 1650px; margin: 0 auto; }
+  .cam-panel { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+  .cam-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 0.75rem; }
+  .cam-badge { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); padding: 2px 8px; border-radius: 4px; font-weight: 700; }
+  .beacon-pill { padding: 2px 8px; border-radius: 4px; font-weight: 700; border: 1px solid; font-size: 0.74rem; }
+  .b-OFF { color: #cbd5e1; border-color: #475569; background: rgba(71, 85, 105, 0.25); }
+  .b-YELLOW { color: #fef08a; border-color: #facc15; background: rgba(250, 204, 21, 0.22); }
+  .b-RED { color: #fecaca; border-color: #ef4444; background: rgba(239, 68, 68, 0.28); }
+  .b-UNCERTAIN_STALE { color: #fdba74; border-color: #f97316; background: rgba(249, 115, 22, 0.22); }
+  .cam-stats { display: flex; flex-wrap: wrap; gap: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .cam-stats b { color: var(--text); }
-  #camCanvas {
-    width: 100%;
-    height: 270px;
-    display: block;
-    border-radius: 6px;
-    background: #0f1f17;
-    border: 1px solid var(--border);
-  }
+  #camCanvas { width: 100%; height: 270px; display: block; border-radius: 6px; background: #1e3a2f; border: 1px solid var(--border); }
 
-  /* BOTTOM 3 EQUAL COLUMNS */
-  .cols-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
+  .cols-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   @media (max-width: 900px) {
     .cols-grid { grid-template-columns: 1fr; }
-    #camCanvas { height: 220px; }
+    #camCanvas { height: 210px; }
   }
-  .arm-card {
-    background: var(--card);
-    border: 2px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .arm-card.diverged {
-    border-color: var(--accent);
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
-  }
-  .arm-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 5px;
-  }
-  .arm-title { font-weight: 700; font-size: 0.86rem; }
-  .outcome-badge {
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 4px;
-    border: 1px solid;
-  }
+  .arm-card { background: var(--card); border: 2px solid var(--border); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .arm-card.diverged { border-color: var(--accent); box-shadow: 0 0 10px rgba(56, 189, 248, 0.24); }
+  .arm-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
+  .arm-title { font-weight: 700; font-size: 0.85rem; }
+  .outcome-badge { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; border: 1px solid; }
   .o-wait { color: #cbd5e1; border-color: #475569; background: rgba(71, 85, 105, 0.25); }
   .o-prev { color: #4ade80; border-color: #22c55e; background: rgba(34, 197, 94, 0.18); }
   .o-safe { color: #7dd3fc; border-color: #38bdf8; background: rgba(56, 189, 248, 0.16); }
   .o-bad  { color: #f87171; border-color: #ef4444; background: rgba(239, 68, 68, 0.2); }
-
-  .arm-canvas {
-    width: 100%;
-    height: 120px;
-    display: block;
-    border-radius: 5px;
-    background: #0f172a;
-    border: 1px solid var(--border);
-  }
-  .arm-metrics {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px 8px;
-    font-size: 0.73rem;
-    font-variant-numeric: tabular-nums;
-  }
+  .arm-canvas { width: 100%; height: 126px; display: block; border-radius: 5px; background: #0f172a; border: 1px solid var(--border); }
+  .arm-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; font-size: 0.72rem; font-variant-numeric: tabular-nums; }
   .arm-metrics div { display: flex; justify-content: space-between; color: var(--muted); }
   .arm-metrics span.v { color: var(--text); font-weight: 600; }
-  .arm-explain {
-    font-size: 0.74rem;
-    padding: 5px 7px;
-    background: #0f172a;
-    border-radius: 5px;
-    border: 1px solid var(--border);
-    color: #e2e8f0;
-    min-height: 30px;
-  }
-  .in-car-hud {
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 3px 7px;
-    border-radius: 4px;
-    text-align: center;
-    background: #0f172a;
-    border: 1px solid var(--border);
-    color: var(--muted);
-  }
-  .in-car-hud.active {
-    background: rgba(239, 68, 68, 0.22);
-    border-color: #ef4444;
-    color: #fecaca;
-  }
-@media(max-width:900px){#camCanvas{height:auto;width:100%;margin:0}#camCanvas{height:clamp(118px,23vw,225px)}body{overflow-x:hidden}.arm-canvas{height:auto}.cols-grid{min-width:0}.arm-card{min-width:0}} </style>
+  .arm-explain { font-size: 0.73rem; padding: 5px 7px; background: #0f172a; border-radius: 5px; border: 1px solid var(--border); color: #e2e8f0; min-height: 28px; }
+  .hud { font-size: 0.72rem; font-weight: 700; padding: 3px 7px; border-radius: 4px; text-align: center; background: #0f172a; border: 1px solid var(--border); color: var(--muted); }
+  .hud.yellow { background: rgba(250, 204, 21, 0.18); border-color: #facc15; color: #fef08a; }
+  .hud.red { background: rgba(239, 68, 68, 0.24); border-color: #ef4444; color: #fecaca; }
+</style>
 </head>
 <body>
 <div class="topbar">
   <div class="topbar-title">
-    <span>WildRoad AI — Synchronized Camera &amp; Warning Comparison</span>
-    <span class="pill">SIMULATED RESEARCH PROTOTYPE • NO REAL AI CLAIMS</span>
+    <span>WildRoad AI v4 — Predictive Behaviour &amp; Distributed Flashing Lights</span>
+    <span class="pill">EXPERIMENTAL SIMULATION COLOURS • NO ACTUAL TRAFFIC CONTROL</span>
     <span class="pill pending" id="pendingPill">Pending Edits — Apply on Restart</span>
   </div>
   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
     <span id="clockLabel" style="font-weight:700;font-variant-numeric:tabular-nums;color:#38bdf8;">t = 0.00 s</span>
-    <span id="seedLabel" style="color:#94a3b8;font-size:0.75rem;">Seed: 20261227</span>
+    <span id="seedLabel" style="color:#94a3b8;font-size:0.74rem;">Seed: 20261228</span>
     <button class="sec" id="btnExportJson">Export JSON</button>
     <button class="sec" id="btnExportCsv">Export CSV</button>
   </div>
@@ -254,146 +120,156 @@
     <button class="sec" id="btnRestart">↻ Restart</button>
     <button class="sec" id="btnStep">Step +0.05s</button>
     <button class="bad" id="btnReset">Reset</button>
-    <select id="playSpeed" title="Playback Speed">
-      <option value="0.25">0.25x Slow</option>
-      <option value="0.5">0.5x Slow</option>
+    <select id="playSpeed">
+      <option value="0.25">0.25x</option>
+      <option value="0.5">0.5x</option>
       <option value="1" selected>1.0x</option>
       <option value="2">2.0x</option>
+      <option value="4">4.0x</option>
     </select>
   </div>
 
   <div class="tb-group">
-    <button class="warn" id="btnRandom">🎲 Random Crossing</button>
+    <button class="warn" id="btnRandom">🎲 Random</button>
     <label class="inline"><input type="checkbox" id="chkContinuous" /> Continuous</label>
     <button class="sec" id="btnSendAnimal">🦌 Send Animal</button>
   </div>
 
   <div class="tb-group">
-    <label class="inline">Preset:
+    <label class="inline">Behaviour:
+      <select id="selBehavior">
+        <option value="walking">Walking</option>
+        <option value="sprint">Sprint (Sudden)</option>
+        <option value="grazing">Grazing at Verge</option>
+        <option value="turn_back">Turn-Back (No Entry)</option>
+        <option value="parallel">Parallel Along Verge</option>
+        <option value="stopped_on_road">Stopped on Road</option>
+        <option value="herd">Herd (3 Individuals)</option>
+        <option value="cross_and_return">Cross &amp; Return</option>
+        <option value="empty">Empty (No Animal)</option>
+      </select>
+    </label>
+    <label class="inline">Replay:
       <select id="presetSelect">
-        <option value="custom">Custom / Manual</option>
-        <option value="approach">Approach both signs</option><option value="radio_save">Later animal arrival</option>
-        <option value="safe_clear">Curated: Safe Crossing (No Intervention)</option>
-        <option value="unavoidable">Low grip</option>
-        <option value="no_animal">Curated: No Animal Baseline</option>
+        <option value="custom">Custom</option>
+        <option value="yellow_then_red">Example: Yellow → Red</option>
+        <option value="yellow_then_clear">Example: Yellow → Clear</option>
+        <option value="sudden_entry">Example: Sudden OFF → Red</option>
+        <option value="missed_first_beacon">Example: Missed 1st → Next Beacon</option>
       </select>
     </label>
-    <label class="inline">Species:
-      <select id="selSpecies">
-        <option value="Moose">Elg (Moose)</option>
-        <option value="Deer">Hjort (Red Deer)</option>
-        <option value="Reindeer">Rein (Reindeer)</option>
-      </select>
-    </label>
-    <label class="inline">Dir:
-      <select id="selDir">
-        <option value="1">N → S</option>
-        <option value="-1">S → N</option>
+    <label class="inline">Spacing:
+      <select id="selSpacing">
+        <option value="25">25 m</option>
+        <option value="50">50 m</option>
+        <option value="100" selected>100 m</option>
+        <option value="200">200 m</option>
       </select>
     </label>
   </div>
 
   <div class="tb-group">
-    <label class="inline">Speed: <b id="vVehSpeed" style="color:#fff;">80 km/h</b>
-      <input type="range" id="vehSpeed" min="30" max="120" step="5" value="80" style="width:85px;" />
+    <label class="inline">Speed: <b id="vVehSpeed" style="color:#fff;">85 km/h</b>
+      <input type="range" id="vehSpeed" min="30" max="120" step="5" value="85" style="width:80px;" />
     </label>
     <button class="sec" onclick="setSpeedPreset(50)">50</button>
     <button class="sec" onclick="setSpeedPreset(80)">80</button>
     <button class="sec" onclick="setSpeedPreset(110)">110</button>
-    <button id="btnReplayNewSpeed" title="Replay exact same seed, animal path & camera phase at current speed">Replay @ Speed</button>
+    <button id="btnReplaySpeed">Replay @ Speed</button>
   </div>
 
   <div class="tb-group">
+    <label class="inline"><input type="checkbox" id="chkRadioPlusLights" /> Radio + Lights</label>
+    <label class="inline"><input type="checkbox" id="chkReducedMotion" /> Reduced Motion</label>
     <button class="sec" id="btnAdvToggle">⚙ Advanced</button>
-    <label class="inline"><input type="checkbox" id="chkChime" /> Chime</label>
   </div>
 </div>
 
 <div class="adv-drawer" id="advDrawer">
-  <div class="adv-item"><div class="row"><span>Crossing X</span><span id="vCrossX">720 m</span></div><input type="range" id="crossX" min="580" max="820" step="10" value="720" /></div>
-  <div class="adv-item"><div class="row"><span>Vehicle Start X</span><span id="vVehStart">300 m</span></div><input type="range" id="vehStart" min="100" max="320" step="10" value="300" /></div>
-  <div class="adv-item"><div class="row"><span>Animal Speed</span><span id="vAnimSpeed">1.2 m/s</span></div><input type="range" id="animSpeed" min="0.8" max="6.0" step="0.2" value="1.2" /></div>
-  <div class="adv-item"><div class="row"><span>Appearance Delay</span><span id="vDelay">0.0 s</span></div><input type="range" id="appearDelay" min="0" max="6" step="0.5" value="0" /></div>
-  <div class="adv-item"><div class="row"><span>Camera Interval</span><span id="vCamInt">0.5 s</span></div><input type="range" id="camInt" min="0.2" max="15" step="0.1" value="0.5" /></div>
-  <div class="adv-item"><div class="row"><span>Detection Prob. (Sim)</span><span id="vDetProb">1.00</span></div><input type="range" id="detProb" min="0.1" max="1.0" step="0.05" value="1.0" /></div>
-  <div class="adv-item"><div class="row"><span>Inference Delay</span><span id="vInf">0.30 s</span></div><input type="range" id="infDelay" min="0.05" max="3.0" step="0.05" value="0.30" /></div>
-  <div class="adv-item"><div class="row"><span>Dynamic VMS Delay</span><span id="vDynD">0.30 s</span></div><input type="range" id="dynDelay" min="0.05" max="3.0" step="0.05" value="0.30" /></div>
-  <div class="adv-item"><div class="row"><span>Radio V2X Delay</span><span id="vRadD">0.20 s</span></div><input type="range" id="radDelay" min="0.05" max="3.0" step="0.05" value="0.20" /></div>
-  <div class="adv-item"><div class="row"><span>Driver Reaction</span><span id="vReact">1.8 s</span></div><input type="range" id="reactTime" min="0.8" max="3.0" step="0.1" value="1.8" /></div>
-  <div class="adv-item"><div class="row"><span>Road Friction (μ)</span><span id="vFric">0.75</span></div><input type="range" id="friction" min="0.25" max="0.85" step="0.05" value="0.75" /></div>
-  <div class="adv-item"><div class="row"><span>Sight Range</span><span id="vSight">75 m</span></div><input type="range" id="sightRange" min="30" max="120" step="5" value="75" /></div>
-  <div class="adv-item"><div class="row"><span>Static Speed Factor</span><span id="vStaticF">0.95x</span></div><input type="range" id="staticFactor" min="0.85" max="1.00" step="0.01" value="0.95" /></div>
+  <div class="adv-item"><div class="row"><span>Species</span><span id="vSp">Elg</span></div>
+    <select id="selSpecies"><option value="Moose">Elg (Moose)</option><option value="Deer">Hjort (Red Deer)</option><option value="Reindeer">Rein (Reindeer)</option></select>
+  </div>
+  <div class="adv-item"><div class="row"><span>Vehicle Start (≤160m)</span><span id="vVehStart">120 m</span></div><input type="range" id="vehStart" min="40" max="160" step="10" value="120" /></div>
+  <div class="adv-item"><div class="row"><span>Animal Speed</span><span id="vAnimSpeed">2.2 m/s</span></div><input type="range" id="animSpeed" min="0.8" max="6.0" step="0.2" value="2.2" /></div>
+  <div class="adv-item"><div class="row"><span>Appearance Delay</span><span id="vDelay">0.0 s</span></div><input type="range" id="appearDelay" min="0" max="30" step="0.5" value="0" /></div>
+  <div class="adv-item"><div class="row"><span>Camera Interval</span><span id="vCamInt">1.0 s</span></div><input type="range" id="camInt" min="0.2" max="10" step="0.2" value="1.0" /></div>
+  <div class="adv-item"><div class="row"><span>Detection Prob (Sim)</span><span id="vDetProb">0.92</span></div><input type="range" id="detProb" min="0.1" max="1.0" step="0.02" value="0.92" /></div>
+  <div class="adv-item"><div class="row"><span>Yellow Verge Thresh</span><span id="vYThresh">4.5 m</span></div><input type="range" id="yThresh" min="1.5" max="8.0" step="0.5" value="4.5" /></div>
+  <div class="adv-item"><div class="row"><span>Clearance Hold</span><span id="vClearHold">2.5 s</span></div><input type="range" id="clearHold" min="0.5" max="6.0" step="0.5" value="2.5" /></div>
+  <div class="adv-item"><div class="row"><span>Inference + Comm Delay</span><span id="vTotalDelay">0.60 s</span></div><input type="range" id="totalDelay" min="0.1" max="3.0" step="0.1" value="0.6" /></div>
+  <div class="adv-item"><div class="row"><span>Driver Reaction</span><span id="vReact">1.6 s</span></div><input type="range" id="reactTime" min="0.8" max="3.0" step="0.1" value="1.6" /></div>
+  <div class="adv-item"><div class="row"><span>Road Friction (μ)</span><span id="vFric">0.72</span></div><input type="range" id="friction" min="0.25" max="0.85" step="0.05" value="0.72" /></div>
+  <div class="adv-item"><div class="row"><span>Compliance</span><span id="vComp">100%</span></div><input type="range" id="compliance" min="0.5" max="1.0" step="0.05" value="1.0" /></div>
 </div>
 
 <div class="workspace">
-  <!-- TOP 42%: FIXED ELEVATED ROADSIDE CAMERA -->
+  <!-- TOP: BRIGHT ELEVATED ROADSIDE CAMERA & PREDICTIVE CONTROLLER -->
   <div class="cam-panel">
     <div class="cam-header">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <span class="cam-badge">SIMULATED CAMERA • ELEVATED ROADSIDE VIEW</span>
-        <span id="camVisBadge" style="font-weight:700;color:#94a3b8;">STATE: IDLE</span>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="cam-badge">SIMULATED ELEVATED CAMERA • PREDICTIVE CONTROLLER</span>
+        <span class="beacon-pill b-OFF" id="ctrlStatePill">BEACON: OFF</span>
       </div>
       <div class="cam-stats">
+        <span>Obs Dist to Road: <b id="cObsDist">—</b></span>
+        <span>Movement: <b id="cObsMove">UNKNOWN</b></span>
+        <span>Pred. Entry TTC: <b id="cPredTtc">UNKNOWN</b></span>
         <span>Appearance: <b id="cOnset">—</b></span>
-        <span>First Capture: <b id="cCapture">—</b></span>
-        <span>Detection: <b id="cDetect">—</b></span>
-        <span>Phase: <b id="cPhase">0.20 s</b></span>
+        <span>1st Capture: <b id="cCapture">—</b></span>
+        <span>1st Yellow/Red: <b id="cWarnTs">—</b></span>
       </div>
     </div>
     <canvas id="camCanvas" width="1280" height="270"></canvas>
   </div>
 
-  <!-- BOTTOM: THREE EQUAL COLUMNS -->
+  <!-- BOTTOM: THREE EQUAL SYNCHRONIZED COLUMNS -->
   <div class="cols-grid">
-    <!-- Static Sign -->
     <div class="arm-card" id="card_static">
       <div class="arm-head">
-        <span class="arm-title">▲ Static Sign (146.1)</span>
+        <span class="arm-title">▲ Static Sign (146.1 @ 260m)</span>
         <span class="outcome-badge o-wait" id="badge_static">⏳ RUNNING</span>
       </div>
-      <canvas class="arm-canvas" id="cv_static" width="420" height="120"></canvas>
-      <div class="in-car-hud" id="hud_static">Roadside Static Triangle @ 420 m</div>
+      <canvas class="arm-canvas" id="cv_static" width="420" height="126"></canvas>
+      <div class="hud" id="hud_static">Static Triangle @ 260 m</div>
       <div class="arm-metrics">
         <div><span>Speed:</span><span class="v" id="m_static_spd">—</span></div>
         <div><span>Trigger:</span><span class="v" id="m_static_rcpt">—</span></div>
-        <div><span>Reaction t:</span><span class="v" id="m_static_react">—</span></div>
-        <div><span>Braking Dist:</span><span class="v" id="m_static_bdist">—</span></div>
+        <div><span>Impact Spd:</span><span class="v" id="m_static_imp">—</span></div>
+        <div><span>Dist:</span><span class="v" id="m_static_x">—</span></div>
       </div>
-      <div class="arm-explain" id="exp_static">Awaiting scenario...</div>
+      <div class="arm-explain" id="exp_static">Awaiting run...</div>
     </div>
 
-    <!-- Dynamic Sign -->
-    <div class="arm-card" id="card_dynamic">
+    <div class="arm-card" id="card_lights">
       <div class="arm-head">
-        <span class="arm-title">⚡ Dynamic Sign (VMS)</span>
-        <span class="outcome-badge o-wait" id="badge_dynamic">⏳ RUNNING</span>
+        <span class="arm-title">🚨 Distributed Flashing Lights</span>
+        <span class="outcome-badge o-wait" id="badge_lights">⏳ RUNNING</span>
       </div>
-      <canvas class="arm-canvas" id="cv_dynamic" width="420" height="120"></canvas>
-      <div class="in-car-hud" id="hud_dynamic">VMS Board @ 480 m — Standby</div>
+      <canvas class="arm-canvas" id="cv_lights" width="420" height="126"></canvas>
+      <div class="hud" id="hud_lights">Distributed Beacons — OFF</div>
       <div class="arm-metrics">
-        <div><span>Speed:</span><span class="v" id="m_dynamic_spd">—</span></div>
-        <div><span>Receipt:</span><span class="v" id="m_dynamic_rcpt">—</span></div>
-        <div><span>Reaction t:</span><span class="v" id="m_dynamic_react">—</span></div>
-        <div><span>Margin @ Rcpt:</span><span class="v" id="m_dynamic_marg">—</span></div>
+        <div><span>Speed:</span><span class="v" id="m_lights_spd">—</span></div>
+        <div><span>Receipt:</span><span class="v" id="m_lights_rcpt">—</span></div>
+        <div><span>Impact Spd:</span><span class="v" id="m_lights_imp">—</span></div>
+        <div><span>Dist:</span><span class="v" id="m_lights_x">—</span></div>
       </div>
-      <div class="arm-explain" id="exp_dynamic">Awaiting scenario...</div>
+      <div class="arm-explain" id="exp_lights">Awaiting run...</div>
     </div>
 
-    <!-- Radio Warning -->
     <div class="arm-card" id="card_radio">
       <div class="arm-head">
-        <span class="arm-title">📡 Radio Warning (In-Car)</span>
+        <span class="arm-title" id="radioColTitle">📡 In-Car Radio Warning</span>
         <span class="outcome-badge o-wait" id="badge_radio">⏳ RUNNING</span>
       </div>
-      <canvas class="arm-canvas" id="cv_radio" width="420" height="120"></canvas>
-      <div class="in-car-hud" id="hud_radio">In-Car C-ITS Receiver — Standby</div>
+      <canvas class="arm-canvas" id="cv_radio" width="420" height="126"></canvas>
+      <div class="hud" id="hud_radio">In-Car Receiver — Standby</div>
       <div class="arm-metrics">
         <div><span>Speed:</span><span class="v" id="m_radio_spd">—</span></div>
         <div><span>Receipt:</span><span class="v" id="m_radio_rcpt">—</span></div>
-        <div><span>Reaction t:</span><span class="v" id="m_radio_react">—</span></div>
-        <div><span>Margin @ Rcpt:</span><span class="v" id="m_radio_marg">—</span></div>
+        <div><span>Impact Spd:</span><span class="v" id="m_radio_imp">—</span></div>
+        <div><span>Dist:</span><span class="v" id="m_radio_x">—</span></div>
       </div>
-      <div class="arm-explain" id="exp_radio">Awaiting scenario...</div>
+      <div class="arm-explain" id="exp_radio">Awaiting run...</div>
     </div>
   </div>
 </div>
@@ -402,19 +278,20 @@
 (() => {
   const DT = 0.05;
   const G = 9.81;
-  const ROAD_LEN = 1000;
+  const ROAD_LEN = 1100;
   const LANE_W = 3.75;
-  const SHOULDER_W = 1.5;
-  const COVER_OFF = 5.0;
-  const STATIC_X = 420;
-  const DYNAMIC_X = 480;
-  const CAMERA_X = 700;
-  const CAMERA_RANGE = 130;
+  const SHOULDER_W = 1.75;
+  const COVER_OFF = 5.5;
+  const STATIC_X = 260;
+  const FIRST_BEACON_X = 280;
+  const CROSSING_X = 760;
+  const CAMERA_X = 740;
   const SIGN_READ_RANGE = 80;
+  const BEACON_SIGHT_RANGE = 100;
+  const SIGHT_RANGE = 75;
   const VEH_LEN = 4.6;
   const ANIM_HALF = 1.2;
 
-  // Deterministic PRNG (Mulberry32)
   function mulberry32(a) {
     return function() {
       let t = a += 0x6D2B79F5;
@@ -425,147 +302,280 @@
   }
 
   let currentSeed = 20261227;
-  let camPhase = 0.20;
+  let camPhase = 0.15;
   let playing = false;
   let frozen = false;
   let simT = 0;
   let lastWallMs = null, carry=0, timer;
-  let animEnabled = true;
-  let chimePlayed = false;
   let simState = null;
 
-  function readUIParams() {
+  function readUI() {
+    let vehStart = parseFloat(document.getElementById("vehStart").value);
+    const earliestRead = Math.min(STATIC_X - SIGN_READ_RANGE, FIRST_BEACON_X - BEACON_SIGHT_RANGE);
+    if (vehStart > earliestRead - 20) vehStart = earliestRead - 20;
     return {
+      behavior: document.getElementById("selBehavior").value,
       species: document.getElementById("selSpecies").value,
-      crossDir: parseInt(document.getElementById("selDir").value, 10),
-      crossX: parseFloat(document.getElementById("crossX").value),
-      vehStartX: parseFloat(document.getElementById("vehStart").value),
+      spacing: parseFloat(document.getElementById("selSpacing").value),
+      vehStart: vehStart,
+      vehSpeedKmh: parseFloat(document.getElementById("vehSpeed").value),
       animSpeed: parseFloat(document.getElementById("animSpeed").value),
       appearDelay: parseFloat(document.getElementById("appearDelay").value),
-      vehSpeedKmh: parseFloat(document.getElementById("vehSpeed").value),
       camInt: parseFloat(document.getElementById("camInt").value),
       detProb: parseFloat(document.getElementById("detProb").value),
-      infDelay: parseFloat(document.getElementById("infDelay").value),
-      dynDelay: parseFloat(document.getElementById("dynDelay").value),
-      radDelay: parseFloat(document.getElementById("radDelay").value),
+      yThresh: parseFloat(document.getElementById("yThresh").value),
+      clearHold: parseFloat(document.getElementById("clearHold").value),
+      totalDelay: parseFloat(document.getElementById("totalDelay").value),
       reactTime: parseFloat(document.getElementById("reactTime").value),
       friction: parseFloat(document.getElementById("friction").value),
-      sightRange: parseFloat(document.getElementById("sightRange").value),
-      staticFactor: parseFloat(document.getElementById("staticFactor").value),
+      compliance: parseFloat(document.getElementById("compliance").value),
+      radioPlusLights: document.getElementById("chkRadioPlusLights").checked,
+      reducedMotion: document.getElementById("chkReducedMotion").checked,
       camPhase: camPhase,
-      animEnabled: animEnabled,
       seed: currentSeed
     };
   }
 
   function updateLabels() {
     document.getElementById("vVehSpeed").textContent = document.getElementById("vehSpeed").value + " km/h";
-    document.getElementById("vCrossX").textContent = document.getElementById("crossX").value + " m";
     document.getElementById("vVehStart").textContent = document.getElementById("vehStart").value + " m";
     document.getElementById("vAnimSpeed").textContent = parseFloat(document.getElementById("animSpeed").value).toFixed(1) + " m/s";
     document.getElementById("vDelay").textContent = parseFloat(document.getElementById("appearDelay").value).toFixed(1) + " s";
     document.getElementById("vCamInt").textContent = parseFloat(document.getElementById("camInt").value).toFixed(1) + " s";
     document.getElementById("vDetProb").textContent = parseFloat(document.getElementById("detProb").value).toFixed(2);
-    document.getElementById("vInf").textContent = parseFloat(document.getElementById("infDelay").value).toFixed(2) + " s";
-    document.getElementById("vDynD").textContent = parseFloat(document.getElementById("dynDelay").value).toFixed(2) + " s";
-    document.getElementById("vRadD").textContent = parseFloat(document.getElementById("radDelay").value).toFixed(2) + " s";
+    document.getElementById("vYThresh").textContent = parseFloat(document.getElementById("yThresh").value).toFixed(1) + " m";
+    document.getElementById("vClearHold").textContent = parseFloat(document.getElementById("clearHold").value).toFixed(1) + " s";
+    document.getElementById("vTotalDelay").textContent = parseFloat(document.getElementById("totalDelay").value).toFixed(2) + " s";
     document.getElementById("vReact").textContent = parseFloat(document.getElementById("reactTime").value).toFixed(1) + " s";
     document.getElementById("vFric").textContent = parseFloat(document.getElementById("friction").value).toFixed(2);
-    document.getElementById("vSight").textContent = document.getElementById("sightRange").value + " m";
-    document.getElementById("vStaticF").textContent = parseFloat(document.getElementById("staticFactor").value).toFixed(2) + "x";
-    document.getElementById("cPhase").textContent = camPhase.toFixed(2) + " s";
+    document.getElementById("vComp").textContent = Math.round(parseFloat(document.getElementById("compliance").value) * 100) + "%";
     document.getElementById("seedLabel").textContent = "Seed: " + currentSeed;
+    document.getElementById("radioColTitle").textContent = document.getElementById("chkRadioPlusLights").checked
+      ? "📡 Radio + Distributed Lights" : "📡 In-Car Radio Warning";
   }
 
-  function precomputeScenario(p) {
-    const rng = mulberry32(p.seed);
-    const roadW = 2 * LANE_W;
-    const totalSpan = 2 * (COVER_OFF + SHOULDER_W) + roadW;
-    const t0 = p.appearDelay;
-    const vA = Math.max(0.1, p.animSpeed);
+  function getBeacons(spacing) {
+    const out = [];
+    for (let x = FIRST_BEACON_X; x <= CROSSING_X - 20; x += spacing) out.push(x);
+    return out;
+  }
 
-    const visStart = t0 + COVER_OFF / vA;
-    const visEnd = t0 + (totalSpan - COVER_OFF) / vA;
-    const roadStart = t0 + (COVER_OFF + SHOULDER_W) / vA;
-    const roadEnd = roadStart + roadW / vA;
-    const laneStart = p.crossDir === 1 ? roadStart : roadStart + LANE_W / vA;
-    const laneEnd = laneStart + LANE_W / vA;
-    const exitT = t0 + totalSpan / vA;
+  // Ground-truth animal trajectory evaluator (never passed to controller)
+  function evalAnimals(p, t) {
+    if (p.behavior === "empty") return [];
+    const tRel = t - p.appearDelay;
+    if (tRel < 0) return [];
+    const roadHalf = LANE_W;
+    const vergeOuter = roadHalf + SHOULDER_W;
+    const forestEdge = vergeOuter + COVER_OFF;
+    const v = Math.max(0.2, p.animSpeed);
 
-    let firstCaptureT = null;
-    let detectionT = null;
-    const inCone = Math.abs(p.crossX - CAMERA_X) <= CAMERA_RANGE;
-    const captureTicks = [];
-    if (p.animEnabled) {
-      let nextCap = p.camPhase;
-      for (let t = 0; t <= 45; t += p.camInt) {
-        captureTicks.push(Number(t.toFixed(3)));
-        if (inCone && t >= visStart && t <= visEnd) {
-          if (firstCaptureT === null) firstCaptureT = Number(t.toFixed(3));
-          if (detectionT === null && rng() < p.detProb) {
-            detectionT = Number((t + p.infDelay).toFixed(3));
-          }
-        }
-      }
+    function mk(id, y, vy) {
+      return {
+        id, y, vy,
+        inCover: Math.abs(y) > vergeOuter,
+        onRoad: Math.abs(y) <= roadHalf,
+        inLane: -roadHalf <= y && y <= 0.0
+      };
     }
 
-    function makeArm(kind) {
+    function single(id, tau) {
+      if (tau < 0) return null;
+      const b = p.behavior;
+      if (b === "walking" || b === "sprint" || b === "herd") {
+        const spd = b === "sprint" ? Math.max(v, 5.0) : v;
+        const y = -forestEdge + spd * tau;
+        return y > forestEdge ? null : mk(id, y, spd);
+      }
+      if (b === "grazing") {
+        const tV = (forestEdge - 4.3) / v;
+        if (tau <= tV) return mk(id, -forestEdge + v * tau, v);
+        if (tau <= tV + 6.0) return mk(id, -4.3, 0);
+        const y = -4.3 + v * (tau - tV - 6.0);
+        return y > forestEdge ? null : mk(id, y, v);
+      }
+      if (b === "turn_back") {
+        const tV = (forestEdge - 4.2) / v;
+        if (tau <= tV) return mk(id, -forestEdge + v * tau, v);
+        if (tau <= tV + 1.2) return mk(id, -4.2, 0);
+        const y = -4.2 - v * (tau - tV - 1.2);
+        return y < -forestEdge ? null : mk(id, y, -v);
+      }
+      if (b === "parallel") {
+        const tV = (forestEdge - 4.5) / v;
+        if (tau <= tV) return mk(id, -forestEdge + v * tau, v);
+        if (tau <= tV + 7.0) return mk(id, -4.5, 0);
+        const y = -4.5 - v * (tau - tV - 7.0);
+        return y < -forestEdge ? null : mk(id, y, -v);
+      }
+      if (b === "stopped_on_road") {
+        const tL = (forestEdge - 1.8) / v;
+        if (tau <= tL) return mk(id, -forestEdge + v * tau, v);
+        if (tau <= tL + 6.0) return mk(id, -1.8, 0);
+        const y = -1.8 + v * (tau - tL - 6.0);
+        return y > forestEdge ? null : mk(id, y, v);
+      }
+      if (b === "cross_and_return") {
+        const tC = (2 * forestEdge) / v;
+        if (tau <= tC) return mk(id, -forestEdge + v * tau, v);
+        if (tau <= tC + 1.5) return mk(id, forestEdge, 0);
+        const y = forestEdge - v * (tau - tC - 1.5);
+        return y < -forestEdge ? null : mk(id, y, -v);
+      }
+      return null;
+    }
+
+    if (p.behavior === "herd") {
+      const res = [];
+      [0, 1.8, 3.6].forEach((lag, i) => {
+        const s = single(i + 1, tRel - lag);
+        if (s) res.push(s);
+      });
+      return res;
+    }
+    const s = single(1, tRel);
+    return s ? [s] : [];
+  }
+
+  function initSimState(p) {
+    const rng = mulberry32(p.seed);
+    const beacons = getBeacons(p.spacing);
+    const complianceOk = rng() <= p.compliance;
+
+    // Precompute shared camera deliveries
+    const deliveries = [];
+    let firstCaptureT = null;
+    for (let tc = p.camPhase; tc <= 150; tc += p.camInt) {
+      const ents = evalAnimals(p, tc);
+      const vis = ents.filter(e => !e.inCover);
+      if (vis.length > 0 && firstCaptureT === null) firstCaptureT = Number(tc.toFixed(2));
+      const obs = [];
+      for (const e of vis) {
+        if (rng() < p.detProb) obs.push({ id: e.id, y: e.y });
+      }
+      deliveries.push({ deliverT: Number((tc + p.totalDelay).toFixed(3)), obs });
+    }
+
+    function mkArm(kind) {
       return {
-        kind,
-        x: p.vehStartX,
-        v: p.vehSpeedKmh / 3.6,
-        staticTriggered: false,
-        signPassT: null,
-        warnT: detectionT !== null ? Number((detectionT + (kind === "dynamic" ? p.dynDelay : kind === "radio" ? p.radDelay : 0)).toFixed(3)) : null,
-        receiptT: null,
-        receiptStatus: "NONE",
-        marginAtReceipt: null,
-        isLate: false,
-        brakeOnsetT: null,
-        brakingCmd: false,
-        stopped: false,
-        collision: false,
-        conflictT: null,
-        done: false,
-        outcome: "RUNNING",
-        explain: "Running..."
+        kind, x: p.vehStart, v: p.vehSpeedKmh / 3.6,
+        staticTriggered: false, receiptState: "OFF", receiptT: null, receiptSrc: "NONE",
+        yellowBrakeT: null, redBrakeT: null, collision: false, impactSpeed: null,
+        stopped: false, done: false, outcome: "RUNNING", explain: "Simulating..."
       };
     }
 
     return {
       params: p,
-      totalSpan, visStart, visEnd, roadStart, roadEnd, laneStart, laneEnd, exitT,
-      firstCaptureT, detectionT,
-      arms: {
-        baseline: makeArm("baseline"),
-        static: makeArm("static"),
-        dynamic: makeArm("dynamic"),
-        radio: makeArm("radio")
-      },
+      beacons,
+      complianceOk,
+      deliveries,
+      delivIdx: 0,
+      firstCaptureT,
+      firstDetectT: null,
+      firstYellowT: null,
+      firstRedT: null,
       flashTimer: 0,
-      nextCapTick: p.camPhase
+      nextCapTick: p.camPhase,
+      // Predictive controller state (ONLY receives delayed observations)
+      ctrl: {
+        tracks: {},
+        state: "OFF",
+        lastFreshT: null,
+        lastHighRiskT: null,
+        obsDistText: "—",
+        obsMoveText: "UNKNOWN",
+        predTtcText: "UNKNOWN"
+      },
+      arms: {
+        baseline: mkArm("baseline"),
+        static: mkArm("static"),
+        lights: mkArm("lights"),
+        radio: mkArm("radio")
+      }
     };
   }
 
-  function playChime() {
-    if (!document.getElementById("chkChime").checked) return;
-    try {
-      const ac = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ac.createOscillator();
-      const gain = ac.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(880, ac.currentTime);
-      gain.gain.setValueAtTime(0.08, ac.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.25);
-      osc.connect(gain); gain.connect(ac.destination);
-      osc.start(); osc.stop(ac.currentTime + 0.25);
-    } catch (e) {}
+  function updateController(st, t) {
+    const p = st.params;
+    const c = st.ctrl;
+    while (st.delivIdx < st.deliveries.length && t + 1e-9 >= st.deliveries[st.delivIdx].deliverT) {
+      const d = st.deliveries[st.delivIdx];
+      if(d.obs.length)c.lastFreshT = t;
+      for (const o of d.obs) {
+        if (st.firstDetectT === null) st.firstDetectT = Number(t.toFixed(2));
+        if (!c.tracks[o.id]) {
+          c.tracks[o.id] = { id: o.id, y: o.y, t: t, vyTowards: null, ttc: null };
+        } else {
+          const tr = c.tracks[o.id];
+          const dtO = t - tr.t;
+          if (dtO > 0.05) {
+            const dPrev = Math.max(0, Math.abs(tr.y) - LANE_W);
+            const dCurr = Math.max(0, Math.abs(o.y) - LANE_W);
+            const vTw = (dPrev - dCurr) / dtO;
+            tr.vyTowards = vTw;
+            tr.ttc = dCurr === 0 ? 0 : (vTw > 0.15 ? dCurr / vTw : null);
+            tr.y = o.y;
+            tr.t = t;
+          }
+        }
+      }
+      st.delivIdx += 1;
+    }
+
+    if(Object.values(c.tracks).some(tr=>t-tr.t>Math.max(2.5,2.5*p.camInt) && Math.abs(tr.y)<=LANE_W+0.1 || (t-tr.t>Math.max(2.5,2.5*p.camInt) && tr.vyTowards>0.15)) && !Object.values(c.tracks).some(tr=>t-tr.t<=Math.max(2.5,2.5*p.camInt)&&Math.abs(tr.y)<=LANE_W)){
+      c.state = "UNCERTAIN_STALE";
+      c.obsMoveText = "STALE / UNCERTAIN";
+      c.predTtcText = "UNKNOWN";
+      return;
+    }
+
+    const cutoff = Math.max(2.5, 2.5 * p.camInt);
+    const active = Object.values(c.tracks).filter(tr => (t - tr.t) <= cutoff);
+    let highest = "OFF";
+    let bestDist = null;
+    let bestMove = "UNKNOWN";
+    let bestTtc = "UNKNOWN";
+
+    for (const tr of active) {
+      const dist = Math.max(0, Math.abs(tr.y) - LANE_W);
+      if (bestDist === null || dist < bestDist) {
+        bestDist = dist;
+        bestMove = tr.vyTowards === null ? "UNKNOWN" : tr.vyTowards > 0.15 ? "APPROACHING" : tr.vyTowards < -0.15 ? "LEAVING" : "STATIONARY";
+        bestTtc = dist === 0 ? "0.0 s (ON ROAD)" : (tr.ttc !== null ? `${tr.ttc.toFixed(1)} s` : "UNKNOWN");
+      }
+      if (dist <= 0.1) { highest = "RED"; break; }
+      if (dist <= p.yThresh || (tr.ttc !== null && tr.ttc <= 4.0)) highest = "YELLOW";
+    }
+
+    c.obsDistText = bestDist !== null ? `${bestDist.toFixed(1)} m` : "—";
+    c.obsMoveText = active.length ? bestMove : "CLEAR";
+    c.predTtcText = active.length ? bestTtc : "—";
+
+    const prev = c.state;
+    if (highest === "RED") {
+      c.state = "RED"; c.lastHighRiskT = t;
+      if (st.firstRedT === null) st.firstRedT = Number(t.toFixed(2));
+    } else if (highest === "YELLOW") {
+      if (prev === "RED" && c.lastHighRiskT !== null && (t - c.lastHighRiskT) < p.clearHold) {
+        c.state = "RED";
+      } else {
+        c.state = "YELLOW"; c.lastHighRiskT = t;
+        if (st.firstYellowT === null) st.firstYellowT = Number(t.toFixed(2));
+      }
+    } else {
+      if ((prev === "RED" || prev === "YELLOW") && c.lastHighRiskT !== null && (t - c.lastHighRiskT) < p.clearHold) {
+        c.state = prev;
+      } else {
+        c.state = "OFF";
+      }
+    }
   }
 
-  function stepState(dt) {
+  function stepSim(dt) {
     if (!simState || frozen) return;
     const p = simState.params;
-    const decel = Math.max(0.5, p.friction * G);
+    const decelMax = Math.max(0.5, p.friction * G);
     simT = Number((simT + dt).toFixed(3));
 
     if (simT >= simState.nextCapTick) {
@@ -574,102 +584,83 @@
     }
     if (simState.flashTimer > 0) simState.flashTimer = Math.max(0, simState.flashTimer - dt);
 
-    const onRoad = p.animEnabled && simT >= simState.roadStart && simT <= simState.roadEnd;
-    const inLane = p.animEnabled && simT >= simState.laneStart && simT <= simState.laneEnd;
+    updateController(simState, simT);
+    const bState = simState.ctrl.state;
+    const ents = evalAnimals(p, simT);
+    const onRoadNow = ents.some(e => e.onRoad);
+    const inLaneNow = ents.some(e => e.inLane);
 
-    for (const key of ["baseline", "static", "dynamic", "radio"]) {
+    for (const key of ["baseline", "static", "lights", "radio"]) {
       const a = simState.arms[key];
       if (a.done) continue;
-      const signX = key === "static" ? STATIC_X : DYNAMIC_X;
-      if (a.signPassT === null && a.x >= signX) a.signPassT = simT;
+      const vInit = p.vehSpeedKmh / 3.6;
 
-      if (key === "static" && !a.staticTriggered && a.x >= STATIC_X - SIGN_READ_RANGE && a.x <= STATIC_X) {
-        a.staticTriggered = true;
-        a.v *= p.staticFactor;
-        a.receiptStatus = "STATIC_ENCOUNTER";
-      }
-
-      if ((key === "dynamic" || key === "radio") && a.receiptT === null && a.warnT !== null && simT + 1e-9 >= a.warnT) {
-        if (key === "dynamic") {
-          if (a.x <= DYNAMIC_X) {
-            if (a.x >= DYNAMIC_X - SIGN_READ_RANGE) {
-              a.receiptT = simT;
-              a.receiptStatus = "RECEIVED";
-            }
-          } else {
-            a.receiptStatus = "MISSED_PASSED_SIGN";
-          }
-        } else {
-          if (a.x < p.crossX) {
-            a.receiptT = simT;
-            a.receiptStatus = "RECEIVED";
-            if (!chimePlayed) { chimePlayed = true; playChime(); }
-          } else {
-            a.receiptStatus = "MISSED_PASSED_CROSSING";
-          }
-        }
-        if (a.receiptT !== null) {
-          const effR = Math.max(0.5, p.reactTime - 0.35);
-          const dNeed = a.v * effR + (a.v * a.v) / (2 * decel);
-          a.marginAtReceipt = Number(((p.crossX - a.x) - dNeed).toFixed(1));
-          a.isLate = a.marginAtReceipt < 0;
+      if (key === "static" && !a.staticTriggered && simState.complianceOk) {
+        if (a.x >= STATIC_X - SIGN_READ_RANGE && a.x <= STATIC_X) {
+          a.staticTriggered = true;
+          a.v *= 0.95;
+          a.receiptState = "STATIC";
+          a.receiptT = simT;
+          a.receiptSrc = "Static 146.1";
         }
       }
 
-      const visTrig = onRoad && (p.crossX - a.x) > 0 && (p.crossX - a.x) <= p.sightRange;
-      const actTrig = a.receiptT !== null && simT >= a.receiptT;
-      if (!a.brakingCmd && (visTrig || actTrig)) {
-        let effR = p.reactTime;
-        if (key === "static" && a.staticTriggered) effR = Math.max(0.5, effR - 0.15);
-        else if (actTrig) effR = Math.max(0.5, effR - 0.35);
-        a.brakeOnsetT = Number((simT + effR).toFixed(3));
-        a.brakingCmd = true;
+      let seen = "OFF";
+      let src = "";
+      if (simState.complianceOk && (bState === "YELLOW" || bState === "RED")) {
+        if (key === "lights" || (key === "radio" && p.radioPlusLights)) {
+          const aheadIdx = simState.beacons.findIndex(bx => bx >= a.x && (bx - a.x) <= BEACON_SIGHT_RANGE);
+          if (aheadIdx >= 0) { seen = bState; src = `Beacon #${aheadIdx + 1}`; }
+        }
+        if (key === "radio" && a.x < CROSSING_X) {
+          seen = bState; src = p.radioPlusLights ? (src || "In-Car Radio") : "In-Car Radio";
+        }
       }
 
-      if (a.brakingCmd && a.brakeOnsetT !== null && simT >= a.brakeOnsetT && a.v > 0) {
-        a.v = Math.max(0, a.v - decel * dt);
+      if (seen !== "OFF") {
+        a.receiptState = seen;
+        if (a.receiptT === null) a.receiptT = simT;
+        a.receiptSrc = `${seen} (${src})`;
+        if (seen === "YELLOW" && a.yellowBrakeT === null) a.yellowBrakeT = simT + Math.max(0.5, p.reactTime - 0.30);
+        if (seen === "RED" && a.redBrakeT === null) a.redBrakeT = simT + Math.max(0.5, p.reactTime - 0.30);
       }
+
+      if (onRoadNow && (CROSSING_X - a.x) > 0 && (CROSSING_X - a.x) <= SIGHT_RANGE && a.redBrakeT === null) {
+        a.redBrakeT = simT + Math.max(0.5, p.reactTime - (a.staticTriggered ? 0.15 : 0));
+      }
+
+      if (a.redBrakeT !== null && simT >= a.redBrakeT && a.v > 0) {
+        a.v = Math.max(0, a.v - decelMax * dt);
+      } else if (a.yellowBrakeT !== null && simT >= a.yellowBrakeT) {
+        const vTgt = vInit * 0.72;
+        if (a.v > vTgt) a.v = Math.max(vTgt, a.v - 2.0 * dt);
+      }
+
       a.x += a.v * dt;
-
-      if (a.brakingCmd && a.v === 0 && a.x < p.crossX - ANIM_HALF) {
-        a.stopped = true;
+      if (inLaneNow && a.x >= CROSSING_X - ANIM_HALF && (a.x - VEH_LEN) <= CROSSING_X + ANIM_HALF) {
+        a.collision = true; a.impactSpeed = (a.v * 3.6).toFixed(1); a.done = true;
+      } else if (a.v === 0) {
+        a.stopped = a.x < CROSSING_X - ANIM_HALF;
         a.done = true;
-      } else if (inLane && a.x >= p.crossX - ANIM_HALF && (a.x - VEH_LEN) <= p.crossX + ANIM_HALF) {
-        a.collision = true;
-        a.conflictT = simT;
-        a.done = true;
-      } else if (a.x > ROAD_LEN || (p.animEnabled && simT > simState.exitT && a.x > p.crossX + 20)) {
+      } else if (a.x > CROSSING_X + 40 || simT >= 150) {
         a.done = true;
       }
     }
 
-    // Finalize outcomes once all 4 arms done
-    const allDone = Object.values(simState.arms).every(a => a.done);
-    if (allDone) {
-      frozen = true;
-      playing = false;
+    if (Object.values(simState.arms).every(a => a.done)) {
+      frozen = true; playing = false;
       document.getElementById("btnPlayPause").textContent = "▶ Start";
       const baseCol = simState.arms.baseline.collision;
-      for (const key of ["static", "dynamic", "radio"]) {
+      for (const key of ["static", "lights", "radio"]) {
         const a = simState.arms[key];
-        if ((key === "dynamic" || key === "radio") && simState.detectionT === null && p.animEnabled) {
-          a.receiptStatus = "MISSED_NOT_DETECTED";
-        }
         if (a.collision) {
-          a.outcome = "COLLISION";
-          a.explain = `Overlapped ${p.species} in lane at t=${a.conflictT.toFixed(2)}s.`;
+          a.outcome = "COLLISION"; a.explain = `Lane overlap at ${a.impactSpeed} km/h.`;
         } else if (baseCol) {
-          a.outcome = "PREVENTED";
-          a.explain = `Prevented collision that occurred in no-warning baseline.`;
+          a.outcome = "PREVENTED"; a.explain = `Avoided baseline collision (${a.receiptSrc || "visual"}).`;
         } else if (a.stopped) {
-          a.outcome = "STOPPED_BEFORE_CROSSING";
-          a.explain = `Braked to full stop ${(p.crossX - a.x).toFixed(1)} m before crossing.`;
-        } else if (!p.animEnabled) {
-          a.outcome = "ALREADY_SAFE";
-          a.explain = `No animal crossing in this trial.`;
+          a.outcome = "STOPPED"; a.explain = `Stopped ${(CROSSING_X - a.x).toFixed(1)} m before crossing.`;
         } else {
-          a.outcome = "CLEARED_BEFORE_ARRIVAL";
-          a.explain = `${p.species} cleared lane before vehicle arrival.`;
+          a.outcome = "SAFE_CLEAR"; a.explain = `Cleared safely without collision.`;
         }
       }
       if (document.getElementById("chkContinuous").checked) {
@@ -678,252 +669,174 @@
     }
   }
 
-  function drawAnimalArticulated(ctx, x, y, scale, species, dir, phase) {
+  function drawAnimalBig(ctx, x, y, scale, species, phase) {
     ctx.save();
     ctx.translate(x, y);
-    ctx.scale(scale * (dir >= 0 ? 1 : -1), scale);
-    // Soft shadow
-    ctx.fillStyle = "rgba(0,0,0,0.35)";
-    ctx.beginPath(); ctx.ellipse(0, 14, 18, 5, 0, 0, Math.PI * 2); ctx.fill();
-
-    const legSwing = Math.sin(phase * 8) * 5;
-    const bodyCol = species === "Moose" ? "#451a03" : species === "Deer" ? "#92400e" : "#78716c";
-    const neckCol = species === "Reindeer" ? "#e7e5e4" : bodyCol;
-
-    // Legs
-    ctx.strokeStyle = bodyCol;
-    ctx.lineWidth = species === "Moose" ? 3.2 : 2.3;
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "rgba(0,0,0,0.3)";
+    ctx.beginPath(); ctx.ellipse(0, 14, 19, 5, 0, 0, Math.PI * 2); ctx.fill();
+    const leg = Math.sin(phase * 7) * 4;
+    const col = species === "Moose" ? "#5c2d0c" : species === "Deer" ? "#a16207" : "#78716c";
+    ctx.strokeStyle = col; ctx.lineWidth = 3.2;
     ctx.beginPath();
-    ctx.moveTo(-10, 4); ctx.lineTo(-10 + legSwing, 14);
-    ctx.moveTo(-6, 4);  ctx.lineTo(-6 - legSwing, 14);
-    ctx.moveTo(8, 4);   ctx.lineTo(8 - legSwing, 14);
-    ctx.moveTo(11, 4);  ctx.lineTo(11 + legSwing, 14);
+    ctx.moveTo(-10, 4); ctx.lineTo(-10 + leg, 15);
+    ctx.moveTo(-5, 4);  ctx.lineTo(-5 - leg, 15);
+    ctx.moveTo(8, 4);   ctx.lineTo(8 - leg, 15);
+    ctx.moveTo(12, 4);  ctx.lineTo(12 + leg, 15);
     ctx.stroke();
-
-    // Body
-    ctx.fillStyle = bodyCol;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, species === "Moose" ? 17 : 14, species === "Moose" ? 8.5 : 6.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Neck & Head
-    ctx.fillStyle = neckCol;
-    ctx.beginPath();
-    ctx.moveTo(11, -3); ctx.lineTo(20, -12); ctx.lineTo(25, -9); ctx.lineTo(15, 2);
-    ctx.closePath(); ctx.fill();
-
-    // Antlers
-    ctx.strokeStyle = "#fde68a";
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    if (species === "Moose") {
-      ctx.moveTo(18, -12); ctx.lineTo(15, -20); ctx.lineTo(21, -22);
-    } else if (species === "Deer") {
-      ctx.moveTo(18, -12); ctx.lineTo(14, -21); ctx.moveTo(16, -17); ctx.lineTo(20, -19);
-    } else {
-      ctx.moveTo(18, -12); ctx.lineTo(11, -22); ctx.lineTo(19, -23);
-    }
-    ctx.stroke();
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.ellipse(0, 0, 18, 9, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(12, -3); ctx.lineTo(22, -13); ctx.lineTo(27, -10); ctx.lineTo(16, 2); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(19, -13); ctx.lineTo(15, -22); ctx.lineTo(22, -24); ctx.stroke();
     ctx.restore();
   }
 
-  function renderCameraPanel() {
+  function renderCamera() {
     const cv = document.getElementById("camCanvas");
     const ctx = cv.getContext("2d");
     const W = cv.width, H = cv.height;
     const p = simState.params;
+    const c = simState.ctrl;
     ctx.clearRect(0, 0, W, H);
 
-    // Sky / Nordic twilight gradient
-    const sky = ctx.createLinearGradient(0, 0, 0, 85);
-    sky.addColorStop(0,"#70b9dd");sky.addColorStop(1,"#ffedd0");
-    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 85);
+    // Bright Nordic daylight sky & forest
+    const sky = ctx.createLinearGradient(0, 0, 0, 82);
+    sky.addColorStop(0, "#38bdf8"); sky.addColorStop(1, "#bae6fd");
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 82);
+    ctx.fillStyle = "#1e4620"; ctx.fillRect(0, 82, W, H - 82);
 
-    // Forest ground
-    ctx.fillStyle = "#749659";
-    ctx.fillRect(0, 85, W, H - 85);
+    // Highway perspective
+    ctx.fillStyle = "#475569";
+    ctx.beginPath(); ctx.moveTo(585, 82); ctx.lineTo(695, 82); ctx.lineTo(1140, H); ctx.lineTo(140, H); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(593, 82); ctx.lineTo(175, H); ctx.moveTo(687, 82); ctx.lineTo(1105, H); ctx.stroke();
+    ctx.strokeStyle = "#facc15"; ctx.setLineDash([16, 12]);
+    ctx.beginPath(); ctx.moveTo(640, 82); ctx.lineTo(640, H); ctx.stroke(); ctx.setLineDash([]);
 
-    // Perspective highway polygon
-    ctx.fillStyle = "#334155";
-    ctx.beginPath();
-    ctx.moveTo(590, 85); ctx.lineTo(690, 85);
-    ctx.lineTo(1120, H); ctx.lineTo(160, H);
-    ctx.closePath(); ctx.fill();
-
-    // Edge lines & yellow dashed center line
-    ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(598, 85); ctx.lineTo(195, H); ctx.moveTo(682, 85); ctx.lineTo(1085, H); ctx.stroke();
-    ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2.5; ctx.setLineDash([16, 12]);
-    ctx.beginPath(); ctx.moveTo(640, 85); ctx.lineTo(640, H); ctx.stroke(); ctx.setLineDash([]);
-
-    // Reflective roadside delineator posts
-    for (let i = 1; i <= 7; i++) {
-      const f = i / 7;
-      const py = 85 + f * (H - 85);
-      const lx = 590 - f * 400;
-      const rx = 690 + f * 400;
-      ctx.fillStyle = "#e2e8f0";
-      ctx.fillRect(lx - 2, py - 12 * f, 3, 12 * f);
-      ctx.fillRect(rx - 1, py - 12 * f, 3, 12 * f);
-      ctx.fillStyle = "#ef4444";
-      ctx.fillRect(lx - 2, py - 10 * f, 3, 3 * f);
+    // Delineators
+    for (let i = 1; i <= 6; i++) {
+      const f = i / 6;
+      const py = 82 + f * (H - 82);
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(585 - f * 415, py - 14 * f, 4, 14 * f);
+      ctx.fillRect(695 + f * 415, py - 14 * f, 4, 14 * f);
     }
 
-    // Background spruce trees
-    for (let i = 0; i < 24; i++) {
-      const tx = i < 12 ? 30 + i * 42 : 760 + (i - 12) * 42;
-      const ty = 78 + (i % 3) * 18;
-      ctx.fillStyle = "#164937";
-      for(let j=0;j<4;j++){let x=tx+(j-1)*10,y=ty-j*10;ctx.beginPath();ctx.moveTo(x,y-55);ctx.lineTo(x-21,y);ctx.lineTo(x+21,y);ctx.fill()}
-      ctx.beginPath(); ctx.moveTo(tx, ty - 34); ctx.lineTo(tx - 14, ty); ctx.lineTo(tx + 14, ty); ctx.closePath(); ctx.fill();
+    // Active roadside beacon lamp in camera view
+    const pulse = p.reducedMotion ? 1 : (0.55 + 0.45 * Math.sin(simT * 8));
+    if (c.state === "YELLOW" || c.state === "RED") {
+      ctx.fillStyle = c.state === "RED" ? `rgba(239,68,68,${pulse})` : `rgba(250,204,21,${pulse})`;
+      ctx.beginPath(); ctx.arc(170, 145, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
     }
 
-    // Camera capture flash indicator
-    if (simState.flashTimer > 0) {
-      ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
+    if (simState.flashTimer > 0 && !p.reducedMotion) {
+      ctx.fillStyle = "rgba(56, 189, 248, 0.12)";
       ctx.fillRect(0, 0, W, H);
     }
 
-    // Animal lateral progress across perspective road
-    let visText = "NO ANIMAL";
-    if (p.animEnabled && simT >= simState.params.appearDelay) {
-      const prog = Math.min(1, Math.max(0, (simT - p.appearDelay) / (simState.exitT - p.appearDelay)));
-      const lat = p.crossDir === 1 ? prog : (1 - prog);
-      const ax=640+(lat-.5)*1040;
-      const ay = 175 + Math.sin(prog * Math.PI) * 18;
-      drawAnimalArticulated(ctx, ax, ay, 2.1, p.species, p.crossDir, simT);
+    // Ground-truth animals
+    const ents = evalAnimals(p, simT);
+    const activeTracks = Object.values(c.tracks);
+    for (const e of ents) {
+      const norm = (e.y + 11.0) / 22.0;
+      const ax = 120 + norm * 1040;
+      const ay = 178 + (e.id - 1) * 14;
+      drawAnimalBig(ctx, ax, ay, 1.45, p.species, simT);
 
-      const isVis = simT >= simState.visStart && simT <= simState.visEnd;
-      const isRoad = simT >= simState.roadStart && simT <= simState.roadEnd;
-      visText = isRoad ? "ON ROAD" : isVis ? "VISIBLE" : "IN COVER";
-
-      // Tracked box ONLY after simulated detection
-      if (simState.detectionT !== null && simT >= simState.detectionT) {
-        ctx.strokeStyle = "#22c55e";
-        ctx.lineWidth = 2.2;
-        ctx.strokeRect(ax - 55, ay - 56, 110, 90);
-        ctx.fillStyle = "#22c55e";
-        ctx.fillRect(ax - 55, ay - 81, 168, 25);
-        ctx.fillStyle = "#020617";
-        ctx.font = "bold 16px sans-serif";
-        ctx.fillText(`SIM-DET: ${p.species}`, ax - 50, ay - 63);
+      const tr = c.tracks[e.id];
+      if (tr && !e.inCover) {
+        ctx.strokeStyle = c.state === "RED" ? "#ef4444" : "#facc15";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(ax - 38, ay - 34, 76, 58);
+        ctx.fillStyle = c.state === "RED" ? "#ef4444" : "#facc15";
+        ctx.fillRect(ax - 38, ay - 52, 130, 18);
+        ctx.fillStyle = "#020617"; ctx.font = "bold 11px sans-serif";
+        ctx.fillText(`ID#${e.id} ${p.species}`, ax - 34, ay - 39);
       }
     }
 
-    document.getElementById("camVisBadge").textContent = "STATE: " + visText;
-    document.getElementById("cOnset").textContent = p.animEnabled ? simState.params.appearDelay.toFixed(2) + " s" : "—";
-    document.getElementById("cCapture").textContent = simState.firstCaptureT !== null ? simState.firstCaptureT.toFixed(2) + " s" : "—";
-    document.getElementById("cDetect").textContent = simState.detectionT !== null ? simState.detectionT.toFixed(2) + " s" : "—";
+    const pill = document.getElementById("ctrlStatePill");
+    pill.textContent = `BEACON: ${c.state}`;
+    pill.className = `beacon-pill b-${c.state}`;
+    document.getElementById("cObsDist").textContent = c.obsDistText;
+    document.getElementById("cObsMove").textContent = c.obsMoveText;
+    document.getElementById("cPredTtc").textContent = c.predTtcText;
+    document.getElementById("cOnset").textContent = p.behavior === "empty" ? "—" : p.appearDelay.toFixed(2) + " s";
+    document.getElementById("cCapture").textContent = simState.firstCaptureT !== null && simT>=simState.firstCaptureT ? simState.firstCaptureT.toFixed(2) + " s" : "—";
+    document.getElementById("cWarnTs").textContent = `${simState.firstYellowT ?? "—"} / ${simState.firstRedT ?? "—"}`;
   }
 
-  function renderArm(key, canvasId) {
-    const cv = document.getElementById(canvasId);
+  function renderArm(key, cvId) {
+    const cv = document.getElementById(cvId);
     const ctx = cv.getContext("2d");
     const W = cv.width, H = cv.height;
     const p = simState.params;
     const a = simState.arms[key];
+    const bState = simState.ctrl.state;
+    const toPx = x => (x / ROAD_LEN) * W;
+
     ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#334155"; ctx.fillRect(0, 38, W, 50);
+    ctx.strokeStyle = "#facc15"; ctx.setLineDash([8, 6]);
+    ctx.beginPath(); ctx.moveTo(0, 63); ctx.lineTo(W, 63); ctx.stroke(); ctx.setLineDash([]);
 
-    const toPx = x => 24+(x-p.vehStartX)/(p.crossX+40-p.vehStartX)*(W-40);
+    // Static sign
+    const sx = toPx(STATIC_X);
+    ctx.fillStyle = "#f59e0b";
+    ctx.beginPath(); ctx.moveTo(sx, 14); ctx.lineTo(sx - 7, 29); ctx.lineTo(sx + 7, 29); ctx.closePath(); ctx.fill();
 
-    // Roadway
-    ctx.fillStyle = "#1e293b"; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = "#334155"; ctx.fillRect(0, 34, W, 52);
-    ctx.strokeStyle = "#facc15"; ctx.setLineDash([10, 8]);
-    ctx.beginPath(); ctx.moveTo(0, 60); ctx.lineTo(W, 60); ctx.stroke(); ctx.setLineDash([]);
-
-    // Distance ticks
-    ctx.fillStyle="#e2e8f0";ctx.font="12px monospace";
-    for (let m = 200; m <= 800; m += 200) {
-      const px = toPx(m);
-      ctx.fillRect(px, 86, 1, 5);
-      ctx.fillText(m + "m", px - 10, 100);
+    // Distributed beacons on lights (and radio+lights)
+    if (key === "lights" || (key === "radio" && p.radioPlusLights)) {
+      const pulse = p.reducedMotion ? 1 : (0.55 + 0.45 * Math.sin(simT * 8));
+      for (const bx of simState.beacons) {
+        const px = toPx(bx);
+        ctx.fillStyle = bState === "RED" ? `rgba(239,68,68,${pulse})` : bState === "YELLOW" ? `rgba(250,204,21,${pulse})` : "#475569";
+        ctx.beginPath(); ctx.arc(px, 24, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1; ctx.stroke();
+      }
     }
 
-    // Crossing line
-    const cx = toPx(p.crossX);
-    ctx.strokeStyle = "rgba(248, 113, 113, 0.5)";
-    ctx.beginPath(); ctx.moveTo(cx, 20); ctx.lineTo(cx, 95); ctx.stroke();
-
-    // Sign marker
-    if (key === "static") {
-      const sx = toPx(STATIC_X);
-      ctx.fillStyle = "#f59e0b";
-      ctx.beginPath(); ctx.moveTo(sx, 14); ctx.lineTo(sx - 7, 28); ctx.lineTo(sx + 7, 28); ctx.closePath(); ctx.fill();
-    } else if (key === "dynamic") {
-      const dx = toPx(DYNAMIC_X);
-      const lit = a.warnT !== null && simT >= a.warnT;
-      ctx.fillStyle = lit ? "#ef4444" : "#475569";
-      ctx.fillRect(dx - 9, 14, 18, 12);
-      ctx.strokeStyle = lit ? "#fde047" : "#94a3b8";
-      ctx.strokeRect(dx - 9, 14, 18, 12);
-    }
-
-    // Animal overhead dot
-    if (p.animEnabled && simT >= p.appearDelay) {
-      const prog = Math.min(1, Math.max(0, (simT - p.appearDelay) / (simState.exitT - p.appearDelay)));
-      const lat = p.crossDir === 1 ? prog : (1 - prog);
-      const ay = 34 + (lat*20.5-6.5)*52/7.5;
+    // Crossing line + animals
+    const cx = toPx(CROSSING_X);
+    ctx.strokeStyle = "rgba(248,113,113,0.5)";
+    ctx.beginPath(); ctx.moveTo(cx, 20); ctx.lineTo(cx, 98); ctx.stroke();
+    for (const e of evalAnimals(p, simT)) {
+      const ay = 63 + (e.y / 11.0) * 38;
       ctx.fillStyle = "#fde047";
-      ctx.beginPath(); ctx.arc(cx, Math.max(26,Math.min(92,ay)), 7, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + (e.id - 1) * 5, ay, 5, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Vehicle
+    // Large recognizable vehicle + brake lights
     const vx = toPx(a.x);
-    ctx.fillStyle = a.collision ? "#ef4444" : a.brakingCmd ? "#f97316" : "#60a5fa";
-    ctx.fillRect(vx-25,37,25,19);ctx.fillStyle="#102438";ctx.fillRect(vx-18,39,12,15);ctx.fillStyle="white";ctx.fillRect(vx-3,39,3,4);ctx.fillRect(vx-3,50,3,4);
-    ctx.font="bold 14px sans-serif";ctx.fillText("Crossing",cx-36,15);
-    if(key!=="radio"){let s=key==="static"?STATIC_X:DYNAMIC_X;ctx.fillStyle="#fff";ctx.fillText((a.x<s?Math.ceil(s-a.x)+" m to sign":"Sign passed"),10,20);}
-    ctx.fillStyle="#e2e8f0";ctx.fillText(Math.max(0,Math.ceil(p.crossX-a.x))+" m to crossing",10,116);
-    if (a.brakingCmd) {
+    ctx.fillStyle = a.collision ? "#ef4444" : a.redBrakeT !== null ? "#f97316" : a.yellowBrakeT !== null ? "#facc15" : "#38bdf8";
+    ctx.fillRect(vx - 16, 44, 22, 13);
+    if (a.redBrakeT !== null || a.yellowBrakeT !== null) {
       ctx.fillStyle = "#ef4444";
-      ctx.fillRect(vx - 25, 42, 3, 10);
+      ctx.fillRect(vx - 18, 45, 3, 11);
     }
 
-    // Update telemetry text
     document.getElementById(`m_${key}_spd`).textContent = (a.v * 3.6).toFixed(1) + " km/h";
-    document.getElementById(`m_${key}_rcpt`).textContent = a.receiptT !== null ? `${a.receiptStatus} (${a.receiptT.toFixed(2)}s)` : a.receiptStatus;
-    document.getElementById(`m_${key}_react`).textContent = a.brakeOnsetT !== null ? a.brakeOnsetT.toFixed(2) + " s" : "—";
+    document.getElementById(`m_${key}_rcpt`).textContent = a.receiptSrc || "NONE";
+    document.getElementById(`m_${key}_imp`).textContent = a.impactSpeed ? a.impactSpeed + " km/h" : "—";
+    document.getElementById(`m_${key}_x`).textContent = `${a.x.toFixed(0)} m`;
 
-    const decel = Math.max(0.5, p.friction * G);
-    const bDist = ((p.vehSpeedKmh / 3.6) ** 2) / (2 * decel);
-    if (key === "static") {
-      document.getElementById("m_static_bdist").textContent = bDist.toFixed(1) + " m";
-    } else {
-      const mEl = document.getElementById(`m_${key}_marg`);
-      mEl.textContent = a.marginAtReceipt !== null ? `${a.marginAtReceipt.toFixed(1)} m ${a.isLate ? "(LATE)" : "(OK)"}` : "—";
-    }
-
-    // HUD
     const hud = document.getElementById(`hud_${key}`);
-    if(key==="static")hud.textContent=a.staticTriggered?"Sign seen • speed reduced by "+Math.round((1-p.staticFactor)*100)+"%":"Moose warning ahead • 420 m";
-    if (key === "dynamic") {
-      if (a.receiptStatus === "MISSED_PASSED_SIGN") {
-        hud.textContent = "VMS PASSED — Driver cannot see board behind vehicle";
-        hud.className = "in-car-hud";
-      } else if (a.warnT !== null && simT >= a.warnT) {
-        hud.textContent = "VMS ACTIVE — Electronic Wildlife Warning Illuminated";
-        hud.className = "in-car-hud active";
-      } else {
-        hud.textContent = "VMS Board @ 480 m — Standby";
-        hud.className = "in-car-hud";
-      }
+    if (key === "lights") {
+      hud.textContent = a.receiptState === "RED" ? `RED FLASHING (${a.receiptSrc})` : a.receiptState === "YELLOW" ? `YELLOW ADVISORY (${a.receiptSrc})` : `Beacons (${p.spacing}m spacing) — ${bState}`;
+      hud.className = `hud ${a.receiptState === "RED" ? "red" : a.receiptState === "YELLOW" ? "yellow" : ""}`;
     } else if (key === "radio") {
-      if (a.receiptT !== null) {
-        hud.textContent = "IN-CAR RADIO ALERT: WILDLIFE AHEAD!";
-        hud.className = "in-car-hud active";
-      } else {
-        hud.textContent = "In-Car C-ITS Receiver — Standby";
-        hud.className = "in-car-hud";
-      }
+      hud.textContent = a.receiptState === "RED" ? `IN-CAR CRITICAL: ${a.receiptSrc}` : a.receiptState === "YELLOW" ? `IN-CAR ADVISORY: ${a.receiptSrc}` : "In-Car Receiver — Standby";
+      hud.className = `hud ${a.receiptState === "RED" ? "red" : a.receiptState === "YELLOW" ? "yellow" : ""}`;
     }
 
-    // Badge & Explanation
     const badge = document.getElementById(`badge_${key}`);
     const exp = document.getElementById(`exp_${key}`);
-    if (!a.done) {
+    if (!a.done || a.outcome === "RUNNING") {
       badge.className = "outcome-badge o-wait"; badge.textContent = "⏳ RUNNING";
-      exp.textContent = "Simulating synchronized trial...";
+      exp.textContent = a.done ? "Finished; waiting for synchronized arms..." : "Running synchronized trial...";
     } else if (a.outcome === "COLLISION") {
       badge.className = "outcome-badge o-bad"; badge.textContent = "✖ COLLISION";
       exp.textContent = a.explain;
@@ -938,81 +851,77 @@
 
   function renderAll() {
     document.getElementById("clockLabel").textContent = `t = ${simT.toFixed(2)} s`;
-    renderCameraPanel();
+    renderCamera();
     renderArm("static", "cv_static");
-    renderArm("dynamic", "cv_dynamic");
+    renderArm("lights", "cv_lights");
     renderArm("radio", "cv_radio");
-
-    // Highlight divergence
-    const outcomes = ["static", "dynamic", "radio"].map(k => simState.arms[k].outcome);
-    const diverged = new Set(outcomes).size > 1;
-    ["static", "dynamic", "radio"].forEach(k => {
-      document.getElementById(`card_${k}`).classList.toggle("diverged", diverged);
-    });
+    const outs = ["static", "lights", "radio"].map(k => simState.arms[k].outcome);
+    const div = new Set(outs).size > 1;
+    ["static", "lights", "radio"].forEach(k => document.getElementById(`card_${k}`).classList.toggle("diverged", div));
   }
 
   function startFresh(keepSeed = true) {
     if (!keepSeed) currentSeed = Math.floor(100000 + Math.random() * 899999);
-    simT = 0; carry=0; clearTimeout(timer);
-    frozen = false;
-    chimePlayed = false;
+    simT = 0; frozen = false;carry=0;clearTimeout(timer);
     document.getElementById("pendingPill").style.display = "none";
-    simState = precomputeScenario(readUIParams());
+    simState = initSimState(readUI());
     updateLabels();
     renderAll();
   }
 
   function triggerRandom() {
-    const rng = mulberry32(Math.floor(Math.random() * 1e9));
+    document.getElementById("presetSelect").value="custom"; const rng = mulberry32(Math.floor(Math.random() * 1e9));
     currentSeed = Math.floor(100000 + rng() * 899999);
-    const sp = ["Moose", "Deer", "Reindeer"][Math.floor(rng() * 3)];
-    document.getElementById("selSpecies").value = sp;
-    document.getElementById("selDir").value = rng() < 0.5 ? "1" : "-1";
-    document.getElementById("vehStart").value = Math.round((180 + rng() * 140) / 10) * 10;
-    document.getElementById("vehSpeed").value = Math.round((65 + rng() * 45) / 5) * 5;
-    document.getElementById("animSpeed").value = (1.2 + rng() * 2.4).toFixed(1);
+    const behs = ["walking","sprint","grazing","turn_back","parallel","stopped_on_road","herd","cross_and_return","empty"];
+    document.getElementById("selBehavior").value = behs[Math.floor(rng() * behs.length)];
+    document.getElementById("vehStart").value = Math.round((60 + rng() * 90) / 10) * 10;
+    document.getElementById("vehSpeed").value = Math.round((60 + rng() * 50) / 5) * 5;
+    document.getElementById("animSpeed").value = (1.5 + rng() * 2.0).toFixed(1);
     camPhase = Number((rng() * parseFloat(document.getElementById("camInt").value)).toFixed(2));
-    animEnabled = true;
-    document.getElementById("presetSelect").value = "custom";
-    startFresh(true);
-    playing = true;
+    startFresh(true); playing = true;
     document.getElementById("btnPlayPause").textContent = "⏸ Pause";
   }
 
-  const initialFields=[...document.querySelectorAll('input[type=range],#selDir,#selSpecies')].map(e=>[e,e.value]);
-  function applyPreset(name) {
-    for(const [e,v] of initialFields)e.value=v;
-    playing=false;document.getElementById('btnPlayPause').textContent='▶ Start';
+  const defaults=[...document.querySelectorAll('input[type=range],#selSpecies,#selSpacing')].map(e=>[e,e.value]);
+  function applyExample(name) {
+    for(const [el,val] of defaults)el.value=val;
+    currentSeed=20261227;
     document.getElementById('presetSelect').value=name;
-    animEnabled = name !== "no_animal";
-    document.getElementById("crossX").value=580;
-    if(name==="approach" || name==="radio_save") {
-      document.getElementById("selDir").value=name==="approach"?-1:1;
-      document.getElementById("appearDelay").value=name==="approach"?0:2;
-      document.getElementById("selSpecies").value = "Moose";
-      document.getElementById("vehStart").value = 300;
-      document.getElementById("vehSpeed").value = 100;
-      document.getElementById("animSpeed").value = 1.2;
-      document.getElementById("camInt").value = 0.5;
-      document.getElementById("detProb").value = 1.0;
-      document.getElementById("friction").value = 0.75;
-      camPhase = 0.20;
-    } else if (name === "safe_clear") {
+    playing=false;document.getElementById('btnPlayPause').textContent='▶ Start';
+    if (name === "yellow_then_red") {
+      document.getElementById("selBehavior").value = "grazing";
       document.getElementById("vehStart").value = 120;
-      document.getElementById("vehSpeed").value = 60;
-      document.getElementById("animSpeed").value = 2.6;
-      camPhase = 0.10;
-    } else if (name === "unavoidable") {
-      document.getElementById("vehStart").value = 300;
-      document.getElementById("vehSpeed").value = 110;
-      document.getElementById("animSpeed").value = 2.6;
-      document.getElementById("friction").value = 0.25; document.getElementById("appearDelay").value=5.5;
-      camPhase = 0.10;
+      document.getElementById("vehSpeed").value = 85;
+      document.getElementById("appearDelay").value = 12.0;
+      document.getElementById("camInt").value = 0.6;
+      camPhase = 0.1;
+    } else if (name === "yellow_then_clear") {
+      document.getElementById("selBehavior").value = "turn_back";
+      document.getElementById("vehStart").value = 120;
+      document.getElementById("vehSpeed").value = 80;
+      document.getElementById("appearDelay").value = 4.0;
+      document.getElementById("camInt").value = 0.6;
+      camPhase = 0.1;
+    } else if (name === "sudden_entry") {
+      document.getElementById("selBehavior").value = "sprint";
+      document.getElementById("vehStart").value = 140;
+      document.getElementById("vehSpeed").value = 95;
+      document.getElementById("appearDelay").value = 18.5;
+      document.getElementById("camInt").value = 1.0;
+      camPhase = 0.1;
+    } else if (name === "missed_first_beacon") {
+      document.getElementById("selBehavior").value = "stopped_on_road";
+      document.getElementById("selSpacing").value = "100";
+      document.getElementById("vehStart").value = 120;
+      document.getElementById("vehSpeed").value = 90;
+      document.getElementById("appearDelay").value = 10.0;
+      document.getElementById("camInt").value = 1.0;
+      camPhase = 0.2;
     }
     startFresh(true);
   }
 
-  window.setSpeedPreset = function(spd) {
+  window.setSpeedPreset = spd => {
     document.getElementById("vehSpeed").value = spd;
     updateLabels();
     document.getElementById("pendingPill").style.display = "inline-block";
@@ -1024,16 +933,16 @@
     document.getElementById("btnPlayPause").textContent = playing ? "⏸ Pause" : "▶ Start";
   };
   document.getElementById("btnRestart").onclick = () => { startFresh(true); playing = true; document.getElementById("btnPlayPause").textContent = "⏸ Pause"; };
-  document.getElementById("btnReset").onclick = () => { playing = false; document.getElementById("btnPlayPause").textContent = "▶ Start"; applyPreset("approach"); };
-  document.getElementById("btnStep").onclick = () => { playing = false; document.getElementById("btnPlayPause").textContent = "▶ Start"; stepState(DT); renderAll(); };
+  document.getElementById("btnReset").onclick = () => { playing = false; document.getElementById("btnPlayPause").textContent = "▶ Start"; applyExample("yellow_then_red"); };
+  document.getElementById("btnStep").onclick = () => { playing = false; document.getElementById("btnPlayPause").textContent = "▶ Start"; stepSim(DT); renderAll(); };
   document.getElementById("btnRandom").onclick = triggerRandom;
-  document.getElementById("btnSendAnimal").onclick = () => { animEnabled = true; startFresh(true); playing = true; document.getElementById("btnPlayPause").textContent = "⏸ Pause"; };
-  document.getElementById("btnReplayNewSpeed").onclick = () => { startFresh(true); playing = true; document.getElementById("btnPlayPause").textContent = "⏸ Pause"; };
-  document.getElementById("btnAdvToggle").onclick = () => { document.getElementById("advDrawer").classList.toggle("open"); };
-  document.getElementById("presetSelect").onchange = e => { if (e.target.value !== "custom") applyPreset(e.target.value); };
+  document.getElementById("btnSendAnimal").onclick = () => { startFresh(true); playing = true; document.getElementById("btnPlayPause").textContent = "⏸ Pause"; };
+  document.getElementById("btnReplaySpeed").onclick = () => { startFresh(true); playing = true; document.getElementById("btnPlayPause").textContent = "⏸ Pause"; };
+  document.getElementById("btnAdvToggle").onclick = () => document.getElementById("advDrawer").classList.toggle("open");
+  document.getElementById("presetSelect").onchange = e => { if (e.target.value !== "custom") applyExample(e.target.value); };
 
   document.querySelectorAll("input, select").forEach(el => {
-    if (["playSpeed", "chkContinuous", "chkChime", "presetSelect"].includes(el.id)) return;
+    if (["playSpeed","chkContinuous","presetSelect"].includes(el.id)) return;
     el.addEventListener("input", () => {
       updateLabels();
       if (simT > 0 || playing) document.getElementById("pendingPill").style.display = "inline-block";
@@ -1042,32 +951,32 @@
 
   document.getElementById("btnExportJson").onclick = () => {
     const blob = new Blob([JSON.stringify(simState, null, 2)], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `wildroad_trial_${currentSeed}.json`; a.click();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `wildroad_v4_seed_${currentSeed}.json`; a.click();
   };
   document.getElementById("btnExportCsv").onclick = () => {
-    const rows = ["arm,outcome,collision,receipt_status,receipt_t,margin_at_receipt_m,brake_onset_t,final_x_m"];
-    for (const k of ["baseline", "static", "dynamic", "radio"]) {
+    const rows = ["arm,outcome,collision,receipt_src,receipt_t,impact_speed_kmh,final_x_m"];
+    for (const k of ["baseline","static","lights","radio"]) {
       const a = simState.arms[k];
-      rows.push(`${k},${a.outcome},${a.collision},${a.receiptStatus},${a.receiptT ?? ""},${a.marginAtReceipt ?? ""},${a.brakeOnsetT ?? ""},${a.finalX ?? a.x.toFixed(2)}`);
+      rows.push(`${k},${a.outcome},${a.collision},"${a.receiptSrc}",${a.receiptT ?? ""},${a.impactSpeed ?? ""},${a.x.toFixed(2)}`);
     }
     const blob = new Blob([rows.join("\n")], { type: "text/csv" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `wildroad_trial_${currentSeed}.csv`; a.click();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `wildroad_v4_seed_${currentSeed}.csv`; a.click();
   };
 
   function loop(ts) {
     if (lastWallMs === null) lastWallMs = ts;
-    const raw = Math.min(0.05, (ts - lastWallMs) / 1000);
+    const raw = Math.min(0.25, (ts - lastWallMs) / 1000);
     lastWallMs = ts;
     if (playing && !frozen) {
       const mult = parseFloat(document.getElementById("playSpeed").value);
-      carry += raw*mult; const steps=Math.floor((carry+1e-9)/DT); carry-=steps*DT;
-      for (let i = 0; i < steps && !frozen; i++) stepState(DT);
+      carry+=raw*mult;const steps=Math.floor((carry+1e-9)/DT);carry-=steps*DT;
+      for (let i = 0; i < steps; i++) stepSim(DT);
       renderAll();
     }
     requestAnimationFrame(loop);
   }
 
-  applyPreset("approach");playing=true;document.getElementById("btnPlayPause").textContent="⏸ Pause";
+  applyExample("yellow_then_red");document.getElementById("btnPlayPause").click();
   requestAnimationFrame(loop);
 })();
 </script>
