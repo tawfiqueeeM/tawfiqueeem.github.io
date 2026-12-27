@@ -17,7 +17,7 @@ button,select{font:inherit;letter-spacing:inherit;border:0;background:#ebebef;bo
 .strip .b-YELLOW{background:#ffe083;color:#422f03!important}.strip .b-RED{background:#bf2525}
 canvas{display:block;width:100%;height:auto}
 nav{padding:15px 18px;flex-wrap:wrap}nav label{display:flex;align-items:center;gap:10px;flex:auto;justify-content:center}#vehSpeed{width:clamp(88px,14vw,200px)!important}#vVehSpeed{color:#1d1d1f!important;min-width:78px}
-.cols-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:20px 0}
+.cols-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
 .arm-card{min-width:0;padding:18px}.arm-title{font-weight:600;font-size:17px;letter-spacing:-.5px}.arm-head{height:26px;margin-bottom:14px}
 .outcome-badge{color:#087747;background:#e2f7ee;padding:5px 8px;border-radius:18px;font-size:12px}.o-bad{color:#b31e24;background:#ffefee}
 .arm-canvas{border-radius:12px}.arm-metrics>div:first-child{display:flex;justify-content:space-between;align-items:center;margin:14px 0 5px;color:#696970;font-size:13px}.v{font-weight:600;font-size:18px;color:#222}.arm-explain{font-size:13px;color:#636368;line-height:1.4}
@@ -26,7 +26,7 @@ details{padding:0 20px;border-radius:16px}summary{cursor:pointer;height:50px;col
 dialog{width:min(520px,95%);padding:24px;border:none;border-radius:24px;color:inherit;max-height:90dvh}dialog::backdrop{background:#13172252;backdrop-filter:blur(5px)}dialog header{height:48px;margin-bottom:18px}.adv-drawer{grid-template-columns:1fr 1fr}.adv-item input{width:100%;margin-top:8px}.row{flex-wrap:wrap;gap:3px}.adv-item{min-width:0}.adv-item span[id]{color:#0066cc}footer{padding:16px;text-align:center;color:#66666d;font-size:12px}
 @media(max-width:940px){.cols-grid{gap:10px}.arm-card{padding:12px}.arm-title{font-size:15px}.arm-head{flex-wrap:wrap;height:auto;gap:4px}nav{justify-content:center;padding:12px}}
 @media(max-width:760px){body{padding:0 12px 20px}header{height:62px}strong{font-size:21px}small{display:none}.cols-grid{grid-template-columns:1fr;margin:12px 0}.arm-card{padding:14px}.arm-head{margin-bottom:9px}.arm-title{font-size:17px}.arm-metrics>div:first-child{margin-top:8px}.cam-panel,.arm-card{border-radius:17px}#camCanvas{height:clamp(150px,35vw,220px)}nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}nav label{grid-column:1/-1;grid-row:2}#vehSpeed{width:100%!important}nav button,nav select{padding:0 5px;font-size:13px;min-width:0}#btnPlayPause{min-width:68px}#btnRandom{grid-column:1/3}#btnSendAnimal{grid-column:3/5}#selBehavior{grid-column:2/5;width:100%}.strip{left:9px;right:9px;top:8px}.strip span{font-size:11px;padding:5px 8px}.cam-stats{grid-template-columns:1fr 1fr}dialog{padding:16px}.adv-drawer{gap:15px}}
-#btnSendAnimal{color:#0066cc;background:#eaf3ff}#selBehavior{max-width:190px}@media(max-width:760px){#selBehavior{max-width:none}}dialog .actions label{display:flex;align-items:center;gap:6px}dialog .actions select{min-width:0}dialog .actions{row-gap:16px}.environment{display:flex;align-items:center;gap:8px;margin:0 0 12px}.environment select{background:white}.environment output{margin-left:auto;color:#56565d;font-size:13px}.environment button{color:#06c;background:transparent;padding:0 6px}@media(max-width:620px){.environment{display:grid;grid-template-columns:1fr 1fr}.environment>*{min-width:0;font-size:13px}.environment output{margin:0}.environment button{justify-self:end}} </style>
+#btnSendAnimal{color:#0066cc;background:#eaf3ff}#selBehavior{max-width:190px}@media(max-width:760px){#selBehavior{max-width:none}}dialog .actions label{display:flex;align-items:center;gap:6px}dialog .actions select{min-width:0}dialog .actions{row-gap:16px}.environment{display:flex;align-items:center;gap:8px;margin:0 0 12px}.environment select{background:white}.environment output{margin-left:auto;color:#56565d;font-size:13px}.environment button{color:#06c;background:transparent;padding:0 6px}@media(max-width:620px){.environment{display:grid;grid-template-columns:1fr 1fr}.environment>*{min-width:0;font-size:13px}.environment output{margin:0}.environment button{justify-self:end}} #card_duo{box-shadow:0 0 0 2px #0071e3}.study{background:white;border-radius:20px;padding:18px;margin:18px 0;line-height:1.5}.study p{color:#55565a;margin:6px 0 12px}.study button{color:#fff;background:#0071e3}.study table{font-size:13px;width:100%;border-collapse:collapse;text-align:right}.study th,.study td{padding:7px 2px;border-bottom:1px solid #eee}.study tr:last-child{color:#0066cc;font-weight:600}.study tr>*:first-child{text-align:left}.study label{display:inline-flex;gap:6px;align-items:center;margin:5px 12px 5px 0}#result{font-size:18px;font-weight:600;letter-spacing:-.4px;margin-top:12px}.study small{display:block;margin:10px 0 0;font-size:12px}@media(max-width:490px){.study{padding:12px}.study table{font-size:11px}}</style>
 
 </head>
 <body>
@@ -185,16 +185,32 @@ dialog{width:min(520px,95%);padding:24px;border:none;border-radius:24px;color:in
       </div>
       <div class="arm-explain" id="exp_lights">Awaiting run...</div>
     </div>
+    <div class="arm-card" id="card_duo">
+      <div class="arm-head">
+        <span class="arm-title">WildRoad Duo</span>
+        <span class="outcome-badge o-wait" id="badge_duo">⏳ RUNNING</span>
+      </div>
+      <canvas class="arm-canvas" id="cv_duo" width="420" height="126"></canvas>
+      <div class="hud" id="hud_duo">Distributed Beacons — OFF</div>
+      <div class="arm-metrics">
+        <div><span>Speed:</span><span class="v" id="m_duo_spd">—</span></div>
+        <div><span>Receipt:</span><span class="v" id="m_duo_rcpt">—</span></div>
+        <div><span>Impact Spd:</span><span class="v" id="m_duo_imp">—</span></div>
+        <div><span>Dist:</span><span class="v" id="m_duo_x">—</span></div>
+      </div>
+      <div class="arm-explain" id="exp_duo">Awaiting run...</div>
+    </div>
 
   </div>
 </div>
 
-<script>
+<section class="study"><strong>WildRoad Duo</strong><p>One light on the existing sign at 260 m and a second at 600 m. Yellow prompts early slowing. Red signals an occupied road.</p><label><input type="checkbox" id="risk" checked>High-risk period · early yellow</label><button id="batch">Test 500 encounters</button><div id="result" aria-live="polite"></div><div id="rates"></div><small>Paired simulation only. The high-risk period is an assumption. No historical data or live cameras are connected.</small></section><script>
 {
 const $=s=>document.querySelector(s), move=(to,...nodes)=>nodes.forEach(n=>$(to).append(typeof n==="string"?$(n):n))
 document.body.insertAdjacentHTML('afterbegin','<header><div><strong>WildRoad</strong><small>Wildlife crossing simulator</small></div></header>')
 $('.cam-panel').insertAdjacentHTML('beforeend','<div class="strip"></div><nav><label id="speed"></label></nav>')
 $('.workspace').insertAdjacentHTML('beforeend','<details><summary>Trial details</summary><p id="assume"></p><div class="actions"></div></details><footer>Simulated camera and driver responses · Research prototype</footer><dialog><header><strong>Settings</strong><button onclick="this.closest(\'dialog\').close()">Done</button></header><div id="extra" class="actions"></div><button class="primary" id="apply">Apply and restart</button></dialog>')
+$('.workspace').insertBefore($('.study'),$('details'))
 move('header','#btnAdvToggle');move('.strip','#ctrlStatePill','#clockLabel')
 move('nav','#btnPlayPause','#selBehavior');move('#speed','#vehSpeed','#vVehSpeed');move('nav','#speed','#btnRandom','#btnSendAnimal')
 move('details','.cam-stats');move('details .actions','#btnStep','#btnReset','#seedLabel','#btnExportCsv','#btnExportJson')
@@ -250,7 +266,7 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     const sight=Math.min(({open:175,bend:50,s:70,hill:45})[road],({day:175,dusk:95,night:55,fog:35})[light]);
     const lamp=Math.min(({open:100,bend:80,s:75,hill:85})[road],({day:100,dusk:100,night:90,fog:55})[light]);
     return {
-      road,light,sight,lamp,
+      road,light,sight,lamp,risk:document.querySelector("#risk").checked,
       behavior: document.getElementById("selBehavior").value,
       species: document.getElementById("selSpecies").value,
       spacing: parseFloat(document.getElementById("selSpacing").value),
@@ -424,7 +440,7 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
       arms: {
         baseline: mkArm("baseline"),
         static: mkArm("static"),
-        lights: mkArm("lights"),
+        lights: mkArm("lights"),duo: mkArm("duo"),
       }
     };
   }
@@ -505,6 +521,9 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     }
   }
 
+  const duoSites=[STATIC_X,600];
+  let batching=false;
+  function duoSignal(p,state){return state==="RED"?"RED":p.risk?"YELLOW":state}
   function stepSim(dt) {
     if (!simState || frozen) return;
     const p = simState.params;
@@ -523,12 +542,12 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     const onRoadNow = ents.some(e => e.onRoad);
     const inLaneNow = ents.some(e => e.inLane);
 
-    for (const key of ["baseline", "static", "lights"]) {
+    for (const key of ["baseline", "static", "lights","duo"]) {
       const a = simState.arms[key];
       if (a.done) continue;
       const vInit = p.vehSpeedKmh / 3.6;
 
-      if (key === "static" && !a.staticTriggered && simState.complianceOk) {
+      if ((key==="static"||key==="duo") && !a.staticTriggered && simState.complianceOk) {
         if (a.x >= STATIC_X - Math.min(SIGN_READ_RANGE,p.lamp) && a.x <= STATIC_X) {
           a.staticTriggered = true;
           a.v *= 0.95;
@@ -547,6 +566,11 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
         }
       }
 
+      if(key==="duo" && simState.complianceOk){
+        const site=duoSites.find(x=>x>=a.x && x-a.x<=p.lamp);
+        const color=duoSignal(p,bState);
+        if(site && ["YELLOW","RED"].includes(color)){seen=color;src="Duo "+site+" m"}
+      }
       if (seen !== "OFF") {
         a.receiptState = seen;
         if (a.receiptT === null) a.receiptT = simT;
@@ -582,10 +606,10 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     }
 
     if (Object.values(simState.arms).every(a => a.done)) {
-      frozen = true; playing = false;
+      frozen = true; if(batching)return; playing = false;
       document.getElementById("btnPlayPause").textContent = "Play";
       const baseCol = simState.arms.baseline.collision;
-      for (const key of ["static", "lights"]) {
+      for (const key of ["static", "lights","duo"]) {
         const a = simState.arms[key];
         if (a.collision) {
           a.outcome = "COLLISION"; a.explain = `Lane overlap at ${a.impactSpeed} km/h.`;
@@ -715,7 +739,7 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     const W = cv.width, H = cv.height;
     const p = simState.params;
     const a = simState.arms[key];
-    const bState = simState.ctrl.state;
+    const bState = key==="duo"?duoSignal(p,simState.ctrl.state):simState.ctrl.state;
     // Magnify the crossing so the vehicle footprint and animal share a scale.
     const toPx=x=>x<730?x*0.30:x>770?379+(x-770):339+(x-760)*4;
 
@@ -730,12 +754,12 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     ctx.fillStyle = "#f59e0b";
     ctx.beginPath(); ctx.moveTo(sx, 14); ctx.lineTo(sx - 7, 29); ctx.lineTo(sx + 7, 29); ctx.closePath(); ctx.fill();
 
-    if (key === "lights") {
+    if (key === "lights"||key==="duo") {
       const pulse = p.reducedMotion ? 1 : (0.55 + 0.45 * Math.sin(simT * 8));
-      for (const bx of simState.beacons) {
+      for (const bx of key==="duo"?duoSites:simState.beacons) {
         const px = toPx(bx);
         ctx.fillStyle = bState === "RED" ? `rgba(239,68,68,${pulse})` : bState === "YELLOW" ? `rgba(250,204,21,${pulse})` : "#475569";
-        ctx.beginPath(); ctx.arc(px, 24, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(px, key==="duo"?10:24, 5.5, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1; ctx.stroke();
       }
     }
@@ -795,13 +819,37 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     document.getElementById("clockLabel").textContent = `${simT.toFixed(2)} s`;
     renderCamera();
     renderArm("static", "cv_static");
-    renderArm("lights", "cv_lights");
-    const outs = ["static", "lights"].map(k => simState.arms[k].outcome);
+    renderArm("lights", "cv_lights");renderArm("duo","cv_duo");
+    const outs = ["static", "lights","duo"].map(k => simState.arms[k].outcome);
     const div = new Set(outs).size > 1;
-    ["static", "lights"].forEach(k => document.getElementById(`card_${k}`).classList.toggle("diverged", div));
+    ["static", "lights","duo"].forEach(k => document.getElementById(`card_${k}`).classList.toggle("diverged", div));
   }
 
+  const get=id=>document.getElementById(id)
+  function compare(){
+    const p=readUI(), rand=mulberry32(72193),keys=['static','lights','duo'],rows=keys.map(()=>[0,0,0]);
+    const saved=[simState,simT,frozen];let base=0;
+    const eta=(CROSSING_X-p.vehStart)*3.6/p.vehSpeedKmh;
+    batching=true;
+    try{
+      for(let n=0;n<500;n++){
+        const trial={...p,seed:1+Math.floor(rand()*1e8),camPhase:rand()*p.camInt,appearDelay:eta-15+rand()*25};
+        simState=initSimState(trial);simT=0;frozen=false;
+        while(!frozen)stepSim(DT);
+        const hit=simState.arms.baseline.collision;base+=+hit;
+        keys.forEach((k,i)=>{const h=simState.arms[k].collision;rows[i][0]+=+h;rows[i][1]+=+(hit&&!h);rows[i][2]+=+(!hit&&h)})
+      }
+    }finally{[simState,simT,frozen]=saved;batching=false;lastWallMs=null}
+    const pct=n=>base?(100*n/base).toFixed(1)+'%':'—', d=rows[2];
+    get("result").textContent=base?'Duo · '+pct(base-d[0])+' net reduction · '+base+' → '+d[0]+' collisions':'No baseline collisions. Prevention rate undefined.';
+    get("rates").innerHTML=(base?'<p>Prevented '+d[1]+' of '+base+' baseline collisions ('+pct(d[1])+'). Added '+d[2]+' collisions in other trials.</p>':'')+'<table><tr><th>System</th><th>Hits</th><th>Avoided</th><th>Added</th><th>Net reduction</th></tr>'+rows.map(([hits,avoided,added],i)=>'<tr><td>'+['Static sign','Lights','Duo'][i]+'</td><td>'+hits+'</td><td>'+avoided+'</td><td>'+added+'</td><td>'+pct(base-hits)+'</td></tr>').join('')+'</table><small>Compared with no warning. Added counts collisions in previously safe trials. Net reduction = (avoided − added) / baseline collisions. Same 500 trials per system, seed 72193. Current road, light, behaviour and speed. Animal appears uniformly from 15 s before to 10 s after the unbraked arrival time. Sensor phase and driver compliance are sampled. Assumed speed reductions: 5% at the sign, target 28% below initial speed on yellow.</small>'
+  }
+  function invalidate(){get('result').textContent='';get('rates').textContent=''}
+  get('batch').onclick=compare;
+  get('risk').onchange=()=>get('btnRestart').click()
+  document.addEventListener('input',e=>{if(!['playSpeed','chkContinuous'].includes(e.target.id))invalidate()})
   function startFresh(keepSeed = true) {
+    invalidate();
     if (!keepSeed) currentSeed = Math.floor(100000 + Math.random() * 899999);
     simT = 0; frozen = false;carry=0;clearTimeout(timer);
     document.getElementById("btnSendAnimal").textContent = "Run trial";
@@ -897,10 +945,10 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `wildroad_v4_seed_${currentSeed}.json`; a.click();
   };
   document.getElementById("btnExportCsv").onclick = () => {
-    const rows = ["road,light,sight_m,beacon_range_m,arm,outcome,collision,receipt_src,receipt_t,impact_speed_kmh,final_x_m"];
-    for (const k of ["baseline","static","lights"]) {
+    const rows = ["road,light,sight_m,beacon_range_m,high_risk,arm,outcome,collision,receipt_src,receipt_t,impact_speed_kmh,final_x_m"];
+    for (const k of ["baseline","static","lights","duo"]) {
       const a = simState.arms[k];
-      rows.push(`${simState.params.road},${simState.params.light},${simState.params.sight},${simState.params.lamp},${k},${a.outcome},${a.collision},"${a.receiptSrc}",${a.receiptT ?? ""},${a.impactSpeed ?? ""},${a.x.toFixed(2)}`);
+      rows.push(`${simState.params.road},${simState.params.light},${simState.params.sight},${simState.params.lamp},${simState.params.risk},${k},${a.outcome},${a.collision},"${a.receiptSrc}",${a.receiptT ?? ""},${a.impactSpeed ?? ""},${a.x.toFixed(2)}`);
     }
     const blob = new Blob([rows.join("\n")], { type: "text/csv" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `wildroad_v4_seed_${currentSeed}.csv`; a.click();
@@ -926,7 +974,7 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
   }
   for(const id of ['terrain','light']) document.getElementById(id).onchange=()=>document.getElementById("btnRestart").click();
   document.getElementById("demo").onchange=e=>{if(e.target.value)blind(e.target.value);e.target.value=""};
-  blind();
+  blind();compare();
   requestAnimationFrame(loop);
 })();
 </script>
