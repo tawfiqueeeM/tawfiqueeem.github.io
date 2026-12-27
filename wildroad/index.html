@@ -5,99 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WildRoad AI v4 — Predictive Animal Behaviour &amp; Distributed Flashing Lights</title>
 <style>
-  :root {
-    --bg: #0b1120;
-    --panel: #111827;
-    --card: #1e293b;
-    --border: #334155;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --ok: #22c55e;
-    --warn: #facc15;
-    --bad: #ef4444;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    font-size: 13px;
-  }
-  .topbar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 8px; padding: 8px 14px; background: #020617; border-bottom: 1px solid var(--border);
-  }
-  .topbar-title { font-weight: 700; font-size: 0.96rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .pill {
-    font-size: 0.68rem; padding: 2px 7px; border-radius: 4px; font-weight: 600;
-    background: rgba(250, 204, 21, 0.14); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.4);
-  }
-  .pill.pending { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45); display: none; }
-  .toolbar {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 14px;
-    background: var(--panel); border-bottom: 1px solid var(--border);
-  }
-  .tb-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; padding-right: 8px; border-right: 1px solid var(--border); }
-  .tb-group:last-child { border-right: none; }
-  button, select {
-    background: #2563eb; color: #fff; border: 1px solid transparent; border-radius: 5px;
-    padding: 5px 8px; font-size: 0.75rem; font-weight: 600; cursor: pointer;
-  }
-  button:hover { background: #1d4ed8; }
-  button.sec { background: #334155; }
-  button.sec:hover { background: #475569; }
-  button.warn { background: #d97706; }
-  button.bad { background: #dc2626; }
-  select { background: #0f172a; border-color: var(--border); color: var(--text); max-width: 190px; }
-  label.inline { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 0.74rem; white-space: nowrap; }
-  input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+*{box-sizing:border-box}body{margin:0 auto;padding:0 24px 32px;max-width:1180px;background:#f5f5f7;color:#1d1d1f;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;accent-color:#0071e3}
+.topbar,.toolbar,.hud,.cam-header,.arm-metrics>div:not(:first-child),.o-wait,.pending{display:none}
+header,nav,.arm-head,.row,.strip,.actions,summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:80px}strong{font-size:25px;letter-spacing:-1px}small{font-size:13px;color:#64646a;margin-left:12px}
+button,select{font:inherit;letter-spacing:inherit;border:0;background:#ebebef;border-radius:30px;padding:0 16px;height:40px;color:inherit;cursor:pointer;max-width:100%}button:hover,select:hover{filter:brightness(.95)}select{padding:0 9px}input{margin:0;min-width:0}
+#btnPlayPause,.primary{background:#0071e3;color:white;min-width:86px}#btnAdvToggle{background:#fff;color:#0066cc}
+.cam-panel,.arm-card,details{background:white;border-radius:22px;overflow:hidden;box-shadow:0 3px 14px #17264208}
+.cam-panel{position:relative}.strip{position:absolute;top:14px;left:16px;right:16px;pointer-events:none}
+.strip span{font-size:12px;font-weight:600;border-radius:30px;background:#172332b8;color:white!important;padding:7px 12px;backdrop-filter:blur(12px)}
+.strip .b-YELLOW{background:#ffe083;color:#422f03!important}.strip .b-RED{background:#bf2525}
+canvas{display:block;width:100%;height:auto}
+nav{padding:15px 18px;flex-wrap:wrap}nav label{display:flex;align-items:center;gap:10px;flex:auto;justify-content:center}#vehSpeed{width:clamp(88px,14vw,200px)!important}#vVehSpeed{color:#1d1d1f!important;min-width:78px}
+.cols-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.arm-card{min-width:0;padding:18px}.arm-title{font-weight:600;font-size:17px;letter-spacing:-.5px}.arm-head{height:26px;margin-bottom:14px}
+.outcome-badge{color:#087747;background:#e2f7ee;padding:5px 8px;border-radius:18px;font-size:12px}.o-bad{color:#b31e24;background:#ffefee}
+.arm-canvas{border-radius:12px}.arm-metrics>div:first-child{display:flex;justify-content:space-between;align-items:center;margin:14px 0 5px;color:#696970;font-size:13px}.v{font-weight:600;font-size:18px;color:#222}.arm-explain{font-size:13px;color:#636368;line-height:1.4}
+details{padding:0 20px;border-radius:16px}summary{cursor:pointer;height:50px;color:#0066cc}summary:after{content:'+';font-size:20px}details[open] summary:after{content:'−'}
+.cam-stats,.adv-drawer{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:12px 0 22px;font-size:13px}.cam-stats span{display:grid;gap:6px}.actions{flex-wrap:wrap;justify-content:flex-start;margin-bottom:15px}
+dialog{width:min(520px,95%);padding:24px;border:none;border-radius:24px;color:inherit;max-height:90dvh}dialog::backdrop{background:#13172252;backdrop-filter:blur(5px)}dialog header{height:48px;margin-bottom:18px}.adv-drawer{grid-template-columns:1fr 1fr}.adv-item input{width:100%;margin-top:8px}.row{flex-wrap:wrap;gap:3px}.adv-item{min-width:0}.adv-item span[id]{color:#0066cc}footer{padding:16px;text-align:center;color:#66666d;font-size:12px}
+@media(max-width:940px){.cols-grid{gap:10px}.arm-card{padding:12px}.arm-title{font-size:15px}.arm-head{flex-wrap:wrap;height:auto;gap:4px}nav{justify-content:center;padding:12px}}
+@media(max-width:760px){body{padding:0 12px 20px}header{height:62px}strong{font-size:21px}small{display:none}.cols-grid{grid-template-columns:1fr;margin:12px 0}.arm-card{padding:14px}.arm-head{margin-bottom:9px}.arm-title{font-size:17px}.arm-metrics>div:first-child{margin-top:8px}.cam-panel,.arm-card{border-radius:17px}#camCanvas{height:clamp(150px,35vw,220px)}nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}nav label{grid-column:1/-1;grid-row:2}#vehSpeed{width:100%!important}nav button,nav select{padding:0 5px;font-size:13px;min-width:0}#btnPlayPause{min-width:68px}#btnRandom{grid-column:1/3}#btnSendAnimal{grid-column:3/5}#selBehavior{grid-column:2/5;width:100%}.strip{left:9px;right:9px;top:8px}.strip span{font-size:11px;padding:5px 8px}.cam-stats{grid-template-columns:1fr 1fr}dialog{padding:16px}.adv-drawer{gap:15px}}
+#btnSendAnimal{color:#0066cc;background:#eaf3ff}#selBehavior{max-width:190px}@media(max-width:760px){#selBehavior{max-width:none}}dialog .actions label{display:flex;align-items:center;gap:6px}dialog .actions select{min-width:0}dialog .actions{row-gap:16px}</style>
 
-  .adv-drawer {
-    display: none; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 8px; padding: 10px 14px; background: #0f172a; border-bottom: 1px solid var(--border);
-  }
-  .adv-drawer.open { display: grid; }
-  .adv-item { display: flex; flex-direction: column; gap: 3px; font-size: 0.72rem; color: var(--muted); }
-  .adv-item .row { display: flex; justify-content: space-between; color: var(--text); font-weight: 600; }
-
-  .workspace { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px; max-width: 1650px; margin: 0 auto; }
-  .cam-panel { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
-  .cam-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 0.75rem; }
-  .cam-badge { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); padding: 2px 8px; border-radius: 4px; font-weight: 700; }
-  .beacon-pill { padding: 2px 8px; border-radius: 4px; font-weight: 700; border: 1px solid; font-size: 0.74rem; }
-  .b-OFF { color: #cbd5e1; border-color: #475569; background: rgba(71, 85, 105, 0.25); }
-  .b-YELLOW { color: #fef08a; border-color: #facc15; background: rgba(250, 204, 21, 0.22); }
-  .b-RED { color: #fecaca; border-color: #ef4444; background: rgba(239, 68, 68, 0.28); }
-  .b-UNCERTAIN_STALE { color: #fdba74; border-color: #f97316; background: rgba(249, 115, 22, 0.22); }
-  .cam-stats { display: flex; flex-wrap: wrap; gap: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .cam-stats b { color: var(--text); }
-  #camCanvas { width: 100%; height: 270px; display: block; border-radius: 6px; background: #1e3a2f; border: 1px solid var(--border); }
-
-  .cols-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  @media (max-width: 900px) {
-    .cols-grid { grid-template-columns: 1fr; }
-    #camCanvas { height: 210px; }
-  }
-  .arm-card { background: var(--card); border: 2px solid var(--border); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
-  .arm-card.diverged { border-color: var(--accent); box-shadow: 0 0 10px rgba(56, 189, 248, 0.24); }
-  .arm-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
-  .arm-title { font-weight: 700; font-size: 0.85rem; }
-  .outcome-badge { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; border: 1px solid; }
-  .o-wait { color: #cbd5e1; border-color: #475569; background: rgba(71, 85, 105, 0.25); }
-  .o-prev { color: #4ade80; border-color: #22c55e; background: rgba(34, 197, 94, 0.18); }
-  .o-safe { color: #7dd3fc; border-color: #38bdf8; background: rgba(56, 189, 248, 0.16); }
-  .o-bad  { color: #f87171; border-color: #ef4444; background: rgba(239, 68, 68, 0.2); }
-  .arm-canvas { width: 100%; height: 126px; display: block; border-radius: 5px; background: #0f172a; border: 1px solid var(--border); }
-  .arm-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; font-size: 0.72rem; font-variant-numeric: tabular-nums; }
-  .arm-metrics div { display: flex; justify-content: space-between; color: var(--muted); }
-  .arm-metrics span.v { color: var(--text); font-weight: 600; }
-  .arm-explain { font-size: 0.73rem; padding: 5px 7px; background: #0f172a; border-radius: 5px; border: 1px solid var(--border); color: #e2e8f0; min-height: 28px; }
-  .hud { font-size: 0.72rem; font-weight: 700; padding: 3px 7px; border-radius: 4px; text-align: center; background: #0f172a; border: 1px solid var(--border); color: var(--muted); }
-  .hud.yellow { background: rgba(250, 204, 21, 0.18); border-color: #facc15; color: #fef08a; }
-  .hud.red { background: rgba(239, 68, 68, 0.24); border-color: #ef4444; color: #fecaca; }
-</style>
 </head>
 <body>
 <div class="topbar">
@@ -116,7 +46,7 @@
 
 <div class="toolbar">
   <div class="tb-group">
-    <button id="btnPlayPause">▶ Start</button>
+    <button id="btnPlayPause">Play</button>
     <button class="sec" id="btnRestart">↻ Restart</button>
     <button class="sec" id="btnStep">Step +0.05s</button>
     <button class="bad" id="btnReset">Reset</button>
@@ -140,7 +70,7 @@
       <select id="selBehavior">
         <option value="walking">Walking</option>
         <option value="sprint">Sprint (Sudden)</option>
-        <option value="grazing">Grazing at Verge</option>
+        <option value="grazing">Grazing</option>
         <option value="turn_back">Turn-Back (No Entry)</option>
         <option value="parallel">Parallel Along Verge</option>
         <option value="stopped_on_road">Stopped on Road</option>
@@ -152,10 +82,10 @@
     <label class="inline">Replay:
       <select id="presetSelect">
         <option value="custom">Custom</option>
-        <option value="yellow_then_red">Example: Yellow → Red</option>
-        <option value="yellow_then_clear">Example: Yellow → Clear</option>
-        <option value="sudden_entry">Example: Sudden OFF → Red</option>
-        <option value="missed_first_beacon">Example: Missed 1st → Next Beacon</option>
+        <option value="yellow_then_red">Yellow → Red</option>
+        <option value="yellow_then_clear">Yellow → Clear</option>
+        <option value="sudden_entry">Sudden OFF → Red</option>
+        <option value="missed_first_beacon">Missed 1st → Next Beacon</option>
       </select>
     </label>
     <label class="inline">Spacing:
@@ -230,7 +160,7 @@
         <span class="outcome-badge o-wait" id="badge_static">⏳ RUNNING</span>
       </div>
       <canvas class="arm-canvas" id="cv_static" width="420" height="126"></canvas>
-      <div class="hud" id="hud_static">Static Triangle @ 260 m</div>
+      <div class="hud" id="hud_static">Static sign</div>
       <div class="arm-metrics">
         <div><span>Speed:</span><span class="v" id="m_static_spd">—</span></div>
         <div><span>Trigger:</span><span class="v" id="m_static_rcpt">—</span></div>
@@ -258,7 +188,7 @@
 
     <div class="arm-card" id="card_radio">
       <div class="arm-head">
-        <span class="arm-title" id="radioColTitle">📡 In-Car Radio Warning</span>
+        <span class="arm-title" id="radioColTitle">In-car radio</span>
         <span class="outcome-badge o-wait" id="badge_radio">⏳ RUNNING</span>
       </div>
       <canvas class="arm-canvas" id="cv_radio" width="420" height="126"></canvas>
@@ -274,6 +204,24 @@
   </div>
 </div>
 
+<script>
+{
+const $=s=>document.querySelector(s), move=(to,...nodes)=>nodes.forEach(n=>$(to).append(typeof n==="string"?$(n):n))
+document.body.insertAdjacentHTML('afterbegin','<header><div><strong>WildRoad</strong><small>Wildlife crossing simulator</small></div></header>')
+$('.cam-panel').insertAdjacentHTML('beforeend','<div class="strip"></div><nav><label id="speed"></label></nav>')
+$('.workspace').insertAdjacentHTML('beforeend','<details><summary>Trial details</summary><div class="actions"></div></details><footer>Simulated camera and driver responses · Research prototype</footer><dialog><header><strong>Settings</strong><button onclick="this.closest(\'dialog\').close()">Done</button></header><div id="extra" class="actions"></div><button class="primary" id="apply">Apply and restart</button></dialog>')
+move('header','#btnAdvToggle');move('.strip','#ctrlStatePill','#clockLabel')
+move('nav','#btnPlayPause','#selBehavior');move('#speed','#vehSpeed','#vVehSpeed');move('nav','#speed','#btnRandom','#btnSendAnimal')
+move('details','.cam-stats');move('details .actions','#btnStep','#btnReset','#seedLabel','#btnExportCsv','#btnExportJson')
+move('#extra',$('#presetSelect').parentElement,$('#selSpacing').parentElement,'#playSpeed',...Array.from(document.querySelectorAll('.toolbar input[type=checkbox]')).map(x=>x.parentElement))
+$('dialog').insertBefore($('#advDrawer'),$('#apply'))
+$('#apply').onclick=()=>{$('dialog').close();$('#btnRestart').click()}
+$('#btnSendAnimal').textContent='Run trial';$('#btnRandom').textContent='Random';$('#btnAdvToggle').textContent='Settings'
+$('#selBehavior').setAttribute('aria-label','Animal behaviour');$('#playSpeed').setAttribute('aria-label','Playback speed')
+$('#btnPlayPause').insertAdjacentElement('afterend',$('#selBehavior'))
+$('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-title').textContent='Warning lights'
+}
+</script>
 <script>
 (() => {
   const DT = 0.05;
@@ -351,7 +299,7 @@
     document.getElementById("vComp").textContent = Math.round(parseFloat(document.getElementById("compliance").value) * 100) + "%";
     document.getElementById("seedLabel").textContent = "Seed: " + currentSeed;
     document.getElementById("radioColTitle").textContent = document.getElementById("chkRadioPlusLights").checked
-      ? "📡 Radio + Distributed Lights" : "📡 In-Car Radio Warning";
+      ? "Radio + lights" : "In-car radio";
   }
 
   function getBeacons(spacing) {
@@ -653,7 +601,7 @@
 
     if (Object.values(simState.arms).every(a => a.done)) {
       frozen = true; playing = false;
-      document.getElementById("btnPlayPause").textContent = "▶ Start";
+      document.getElementById("btnPlayPause").textContent = "Play";
       const baseCol = simState.arms.baseline.collision;
       for (const key of ["static", "lights", "radio"]) {
         const a = simState.arms[key];
@@ -706,11 +654,18 @@
 
     // Bright Nordic daylight sky & forest
     const sky = ctx.createLinearGradient(0, 0, 0, 82);
-    sky.addColorStop(0, "#38bdf8"); sky.addColorStop(1, "#bae6fd");
+    sky.addColorStop(0, "#8db9d7"); sky.addColorStop(1, "#ffe8c7");
     ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 82);
-    ctx.fillStyle = "#1e4620"; ctx.fillRect(0, 82, W, H - 82);
+    ctx.fillStyle = "#6a8967"; ctx.fillRect(0, 82, W, H - 82);
 
-    // Highway perspective
+    for(let layer=0;layer<3;layer++){
+ ctx.fillStyle=["#93acb4","#65858c","#375f60"][layer];ctx.beginPath();ctx.moveTo(0,82);
+ for(let x=0;x<=1280;x+=8)ctx.lineTo(x,40+layer*14+12*Math.sin(x/73+layer*2)+5*Math.cos(x/19)+8*Math.cos(x/145));
+ ctx.lineTo(1280,82);ctx.fill()}
+ for(let i=0;i<220;i++){let x=(i*117.41)%1280,y=82+(i*43%180)*(Math.abs(x-640)/640)**2,h=(y-82)*.55+9+i%21;
+ if(Math.abs(x-640)<110+(y-82)*2.6)continue;
+ ctx.fillStyle=["#234f49","#366458","#1e4946","#47755d"][i%4];ctx.beginPath();ctx.moveTo(x,y-h);ctx.lineTo(x-h*.24,y);ctx.lineTo(x+h*.24,y);ctx.fill()}
+ // Highway perspective
     ctx.fillStyle = "#475569";
     ctx.beginPath(); ctx.moveTo(585, 82); ctx.lineTo(695, 82); ctx.lineTo(1140, H); ctx.lineTo(140, H); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 2.5;
@@ -764,7 +719,7 @@
     }
 
     const pill = document.getElementById("ctrlStatePill");
-    pill.textContent = `BEACON: ${c.state}`;
+    pill.textContent = ({OFF:"Monitoring",RED:"Road occupied",YELLOW:"Wildlife nearby",UNCERTAIN_STALE:"Signal uncertain"})[c.state];
     pill.className = `beacon-pill b-${c.state}`;
     document.getElementById("cObsDist").textContent = c.obsDistText;
     document.getElementById("cObsMove").textContent = c.obsMoveText;
@@ -822,7 +777,7 @@
     const rear=Math.min(vx-12,toPx(a.x-VEH_LEN));
     ctx.fillRect(rear,43,vx-rear,15);
     ctx.fillStyle="#10243a";ctx.fillRect(rear+3,46,5,9);
-    ctx.fillStyle="#f8fafc";ctx.font="bold 12px system-ui";ctx.fillText("Crossing • enlarged",268,118);
+    ctx.fillStyle="#f8fafc";ctx.font="bold 12px system-ui";ctx.fillText("Crossing",268,118);
     ctx.fillText(a.collision?"IMPACT":a.x<CROSSING_X?Math.ceil(CROSSING_X-a.x)+" m to crossing":Math.floor(a.x-CROSSING_X)+" m past crossing",10,118);
     if (a.redBrakeT !== null || a.yellowBrakeT !== null) {
       ctx.fillStyle = "#ef4444";
@@ -845,23 +800,23 @@
 
     const badge = document.getElementById(`badge_${key}`);
     const exp = document.getElementById(`exp_${key}`);
-    if (a.collision) {badge.className="outcome-badge o-bad";badge.textContent="✖ COLLISION";exp.textContent="Impact at "+a.hitTime.toFixed(2)+" s • "+a.impactSpeed+" km/h";} else if (!a.done || a.outcome === "RUNNING") {
+    if (a.collision) {badge.className="outcome-badge o-bad";badge.textContent="Collision";exp.textContent="Impact at "+a.hitTime.toFixed(2)+" s • "+a.impactSpeed+" km/h";} else if (!a.done || a.outcome === "RUNNING") {
       badge.className = "outcome-badge o-wait"; badge.textContent = "⏳ RUNNING";
-      exp.textContent = a.done ? "Finished; waiting for synchronized arms..." : "Running synchronized trial...";
+      exp.textContent = a.done ? "Awaiting comparison" : a.receiptState==="YELLOW"?"Slowing for wildlife":a.receiptState==="RED"?"Road occupied":a.staticTriggered?"Sign seen":"Approaching crossing";
     } else if (a.outcome === "COLLISION") {
-      badge.className = "outcome-badge o-bad"; badge.textContent = "✖ COLLISION";
+      badge.className = "outcome-badge o-bad"; badge.textContent = "Collision";
       exp.textContent = a.explain;
     } else if (a.outcome === "PREVENTED") {
-      badge.className = "outcome-badge o-prev"; badge.textContent = "✔ PREVENTED";
+      badge.className = "outcome-badge o-prev"; badge.textContent = "Prevented";
       exp.textContent = a.explain;
     } else {
-      badge.className = "outcome-badge o-safe"; badge.textContent = "✔ " + a.outcome.replace(/_/g, " ");
+      badge.className = "outcome-badge o-safe"; badge.textContent = a.outcome==="STOPPED"?"Stopped":"Passed";
       exp.textContent = a.explain;
     }
   }
 
   function renderAll() {
-    document.getElementById("clockLabel").textContent = `t = ${simT.toFixed(2)} s`;
+    document.getElementById("clockLabel").textContent = `${simT.toFixed(2)} s`;
     renderCamera();
     renderArm("static", "cv_static");
     renderArm("lights", "cv_lights");
@@ -874,7 +829,7 @@
   function startFresh(keepSeed = true) {
     if (!keepSeed) currentSeed = Math.floor(100000 + Math.random() * 899999);
     simT = 0; frozen = false;carry=0;clearTimeout(timer);
-    document.getElementById("pendingPill").style.display = "none";
+    document.getElementById("btnSendAnimal").textContent = "Run trial";
     simState = initSimState(readUI());
     updateLabels();
     renderAll();
@@ -890,7 +845,7 @@
     document.getElementById("animSpeed").value = (1.5 + rng() * 2.0).toFixed(1);
     camPhase = Number((rng() * parseFloat(document.getElementById("camInt").value)).toFixed(2));
     startFresh(true); playing = true;
-    document.getElementById("btnPlayPause").textContent = "⏸ Pause";
+    document.getElementById("btnPlayPause").textContent = "Pause";
   }
 
   const defaults=[...document.querySelectorAll('input[type=range],#selSpecies,#selSpacing')].map(e=>[e,e.value]);
@@ -898,7 +853,7 @@
     for(const [el,val] of defaults)el.value=val;
     currentSeed=20261227;
     document.getElementById('presetSelect').value=name;
-    playing=false;document.getElementById('btnPlayPause').textContent='▶ Start';
+    playing=false;document.getElementById('btnPlayPause').textContent='Play';
     if (name === "yellow_then_red") {
       document.getElementById("selBehavior").value = "grazing";
       document.getElementById("vehStart").value = 120;
@@ -935,28 +890,28 @@
   window.setSpeedPreset = spd => {
     document.getElementById("vehSpeed").value = spd;
     updateLabels();
-    document.getElementById("pendingPill").style.display = "inline-block";
+    document.getElementById("btnSendAnimal").textContent = "Apply & run";
   };
 
   document.getElementById("btnPlayPause").onclick = () => {
     if (frozen || simT===0) startFresh(true);
     playing = !playing;
-    document.getElementById("btnPlayPause").textContent = playing ? "⏸ Pause" : "▶ Start";
+    document.getElementById("btnPlayPause").textContent = playing ? "Pause" : "Play";
   };
-  document.getElementById("btnRestart").onclick = () => { startFresh(true); playing = true; document.getElementById("btnPlayPause").textContent = "⏸ Pause"; };
-  document.getElementById("btnReset").onclick = () => { playing = false; document.getElementById("btnPlayPause").textContent = "▶ Start"; applyExample("yellow_then_red"); };
-  document.getElementById("btnStep").onclick = () => { playing = false; document.getElementById("btnPlayPause").textContent = "▶ Start"; stepSim(DT); renderAll(); };
+  document.getElementById("btnRestart").onclick = () => { startFresh(true); playing = true; document.getElementById("btnPlayPause").textContent = "Pause"; };
+  document.getElementById("btnReset").onclick = () => { playing = false; document.getElementById("btnPlayPause").textContent = "Play"; applyExample("yellow_then_red"); };
+  document.getElementById("btnStep").onclick = () => { playing = false; document.getElementById("btnPlayPause").textContent = "Play"; stepSim(DT); renderAll(); };
   document.getElementById("btnRandom").onclick = triggerRandom;
-  document.getElementById("btnSendAnimal").onclick = () => { startFresh(true); playing = true; document.getElementById("btnPlayPause").textContent = "⏸ Pause"; };
-  document.getElementById("btnReplaySpeed").onclick = () => { startFresh(true); playing = true; document.getElementById("btnPlayPause").textContent = "⏸ Pause"; };
-  document.getElementById("btnAdvToggle").onclick = () => document.getElementById("advDrawer").classList.toggle("open");
+  document.getElementById("btnSendAnimal").onclick = () => { startFresh(true); playing = true; document.getElementById("btnPlayPause").textContent = "Pause"; };
+  document.getElementById("btnReplaySpeed").onclick = () => { startFresh(true); playing = true; document.getElementById("btnPlayPause").textContent = "Pause"; };
+  document.getElementById("btnAdvToggle").onclick = () => document.querySelector("dialog").showModal();
   document.getElementById("presetSelect").onchange = e => { if (e.target.value !== "custom") applyExample(e.target.value); };
 
   document.querySelectorAll("input, select").forEach(el => {
     if (["playSpeed","chkContinuous","presetSelect"].includes(el.id)) return;
     el.addEventListener("input", () => {
       updateLabels();
-      if (simT > 0 || playing) document.getElementById("pendingPill").style.display = "inline-block";
+      if (simT > 0 || playing) document.getElementById("btnSendAnimal").textContent = "Apply & run";
     });
   });
 
