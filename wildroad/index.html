@@ -637,8 +637,12 @@
       }
 
       a.x += a.v * dt;
+      if(!a.passNote && a.x>=CROSSING_X){
+        const nearest=ents.slice().sort((u,v)=>Math.abs(u.y+LANE_W/2)-Math.abs(v.y+LANE_W/2))[0];
+        a.passNote="At "+simT.toFixed(2)+" s: "+(!nearest?"no animal present":nearest.onRoad?"animal in opposite lane":"animal "+(Math.abs(nearest.y)-LANE_W).toFixed(2)+" m outside road")+".";
+      }
       if (inLaneNow && a.x >= CROSSING_X - ANIM_HALF && (a.x - VEH_LEN) <= CROSSING_X + ANIM_HALF) {
-        a.collision = true; a.impactSpeed = (a.v * 3.6).toFixed(1); a.done = true;
+        a.hitTime=simT; a.collision = true; a.impactSpeed = (a.v * 3.6).toFixed(1); a.done = true;
       } else if (a.v === 0) {
         a.stopped = a.x < CROSSING_X - ANIM_HALF;
         a.done = true;
@@ -660,7 +664,7 @@
         } else if (a.stopped) {
           a.outcome = "STOPPED"; a.explain = `Stopped ${(CROSSING_X - a.x).toFixed(1)} m before crossing.`;
         } else {
-          a.outcome = "SAFE_CLEAR"; a.explain = `Cleared safely without collision.`;
+          a.outcome = "PASSED"; a.explain = a.passNote || "No lane overlap at passage.";
         }
       }
       if (document.getElementById("chkContinuous").checked) {
@@ -741,8 +745,10 @@
     const activeTracks = Object.values(c.tracks);
     for (const e of ents) {
       const norm = (e.y + 11.0) / 22.0;
-      const ax = 120 + norm * 1040;
+      
       const ay = 178 + (e.id - 1) * 14;
+      const edge=47+418*(ay+21-82)/(H-82);
+      const ax=640+Math.sign(e.y)*(Math.min(1,Math.abs(e.y)/LANE_W)*edge+Math.max(0,Math.abs(e.y)-LANE_W)*39);
       drawAnimalBig(ctx, ax, ay, 1.45, p.species, simT);
 
       const tr = c.tracks[e.id];
@@ -775,7 +781,8 @@
     const p = simState.params;
     const a = simState.arms[key];
     const bState = simState.ctrl.state;
-    const toPx = x => (x / ROAD_LEN) * W;
+    // Magnify the crossing so the vehicle footprint and animal share a scale.
+    const toPx=x=>x<730?x*0.30:x>770?379+(x-770):339+(x-760)*4;
 
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, W, H);
@@ -803,19 +810,23 @@
     const cx = toPx(CROSSING_X);
     ctx.strokeStyle = "rgba(248,113,113,0.5)";
     ctx.beginPath(); ctx.moveTo(cx, 20); ctx.lineTo(cx, 98); ctx.stroke();
-    for (const e of evalAnimals(p, simT)) {
-      const ay = 63 + (e.y / 11.0) * 38;
+    for (const e of evalAnimals(p, a.hitTime ?? simT)) {
+      const ay=63+Math.sign(e.y)*(Math.min(Math.abs(e.y),LANE_W)*25/LANE_W+Math.max(0,Math.abs(e.y)-LANE_W)*3);
       ctx.fillStyle = "#fde047";
-      ctx.beginPath(); ctx.arc(cx + (e.id - 1) * 5, ay, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, ay, ANIM_HALF*4, 0, Math.PI * 2); ctx.fill();
     }
 
     // Large recognizable vehicle + brake lights
     const vx = toPx(a.x);
     ctx.fillStyle = a.collision ? "#ef4444" : a.redBrakeT !== null ? "#f97316" : a.yellowBrakeT !== null ? "#facc15" : "#38bdf8";
-    ctx.fillRect(vx - 16, 44, 22, 13);
+    const rear=Math.min(vx-12,toPx(a.x-VEH_LEN));
+    ctx.fillRect(rear,43,vx-rear,15);
+    ctx.fillStyle="#10243a";ctx.fillRect(rear+3,46,5,9);
+    ctx.fillStyle="#f8fafc";ctx.font="bold 12px system-ui";ctx.fillText("Crossing • enlarged",268,118);
+    ctx.fillText(a.collision?"IMPACT":a.x<CROSSING_X?Math.ceil(CROSSING_X-a.x)+" m to crossing":Math.floor(a.x-CROSSING_X)+" m past crossing",10,118);
     if (a.redBrakeT !== null || a.yellowBrakeT !== null) {
       ctx.fillStyle = "#ef4444";
-      ctx.fillRect(vx - 18, 45, 3, 11);
+      ctx.fillRect(toPx(a.x-VEH_LEN),45,Math.min(3,vx-toPx(a.x-VEH_LEN)),11);
     }
 
     document.getElementById(`m_${key}_spd`).textContent = (a.v * 3.6).toFixed(1) + " km/h";
@@ -834,7 +845,7 @@
 
     const badge = document.getElementById(`badge_${key}`);
     const exp = document.getElementById(`exp_${key}`);
-    if (!a.done || a.outcome === "RUNNING") {
+    if (a.collision) {badge.className="outcome-badge o-bad";badge.textContent="✖ COLLISION";exp.textContent="Impact at "+a.hitTime.toFixed(2)+" s • "+a.impactSpeed+" km/h";} else if (!a.done || a.outcome === "RUNNING") {
       badge.className = "outcome-badge o-wait"; badge.textContent = "⏳ RUNNING";
       exp.textContent = a.done ? "Finished; waiting for synchronized arms..." : "Running synchronized trial...";
     } else if (a.outcome === "COLLISION") {
