@@ -26,7 +26,7 @@ details{padding:0 20px;border-radius:16px}summary{cursor:pointer;height:50px;col
 dialog{width:min(520px,95%);padding:24px;border:none;border-radius:24px;color:inherit;max-height:90dvh}dialog::backdrop{background:#13172252;backdrop-filter:blur(5px)}dialog header{height:48px;margin-bottom:18px}.adv-drawer{grid-template-columns:1fr 1fr}.adv-item input{width:100%;margin-top:8px}.row{flex-wrap:wrap;gap:3px}.adv-item{min-width:0}.adv-item span[id]{color:#0066cc}footer{padding:16px;text-align:center;color:#66666d;font-size:12px}
 @media(max-width:940px){.cols-grid{gap:10px}.arm-card{padding:12px}.arm-title{font-size:15px}.arm-head{flex-wrap:wrap;height:auto;gap:4px}nav{justify-content:center;padding:12px}}
 @media(max-width:760px){body{padding:0 12px 20px}header{height:62px}strong{font-size:21px}small{display:none}.cols-grid{grid-template-columns:1fr;margin:12px 0}.arm-card{padding:14px}.arm-head{margin-bottom:9px}.arm-title{font-size:17px}.arm-metrics>div:first-child{margin-top:8px}.cam-panel,.arm-card{border-radius:17px}#camCanvas{height:clamp(150px,35vw,220px)}nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}nav label{grid-column:1/-1;grid-row:2}#vehSpeed{width:100%!important}nav button,nav select{padding:0 5px;font-size:13px;min-width:0}#btnPlayPause{min-width:68px}#btnRandom{grid-column:1/3}#btnSendAnimal{grid-column:3/5}#selBehavior{grid-column:2/5;width:100%}.strip{left:9px;right:9px;top:8px}.strip span{font-size:11px;padding:5px 8px}.cam-stats{grid-template-columns:1fr 1fr}dialog{padding:16px}.adv-drawer{gap:15px}}
-#btnSendAnimal{color:#0066cc;background:#eaf3ff}#selBehavior{max-width:190px}@media(max-width:760px){#selBehavior{max-width:none}}dialog .actions label{display:flex;align-items:center;gap:6px}dialog .actions select{min-width:0}dialog .actions{row-gap:16px}</style>
+#btnSendAnimal{color:#0066cc;background:#eaf3ff}#selBehavior{max-width:190px}@media(max-width:760px){#selBehavior{max-width:none}}dialog .actions label{display:flex;align-items:center;gap:6px}dialog .actions select{min-width:0}dialog .actions{row-gap:16px}.environment{display:flex;align-items:center;gap:8px;margin:0 0 12px}.environment select{background:white}.environment output{margin-left:auto;color:#56565d;font-size:13px}.environment button{color:#06c;background:transparent;padding:0 6px}@media(max-width:620px){.environment{display:grid;grid-template-columns:1fr 1fr}.environment>*{min-width:0;font-size:13px}.environment output{margin:0}.environment button{justify-self:end}} </style>
 
 </head>
 <body>
@@ -132,6 +132,8 @@ dialog{width:min(520px,95%);padding:24px;border:none;border-radius:24px;color:in
 </div>
 
 <div class="workspace">
+<div class="environment"><select id="terrain" aria-label="Road type"><option value="open">Open straight</option><option value="bend" selected>Forest bend</option><option value="s">S-curves</option><option value="hill">Hill crest</option></select>
+<select id="light" aria-label="Visibility"><option value="day">Daylight</option><option value="dusk">Dusk</option><option value="night" selected>Night</option><option value="fog">Fog</option></select><output id="rangeInfo"></output><select id="demo" aria-label="Example trials"><option value="">Examples</option><option value="bend">Blind bend</option><option value="open">Clear daylight</option><option value="late">Late sprint</option></select></div>
   <!-- TOP: BRIGHT ELEVATED ROADSIDE CAMERA & PREDICTIVE CONTROLLER -->
   <div class="cam-panel">
     <div class="cam-header">
@@ -192,7 +194,7 @@ dialog{width:min(520px,95%);padding:24px;border:none;border-radius:24px;color:in
 const $=s=>document.querySelector(s), move=(to,...nodes)=>nodes.forEach(n=>$(to).append(typeof n==="string"?$(n):n))
 document.body.insertAdjacentHTML('afterbegin','<header><div><strong>WildRoad</strong><small>Wildlife crossing simulator</small></div></header>')
 $('.cam-panel').insertAdjacentHTML('beforeend','<div class="strip"></div><nav><label id="speed"></label></nav>')
-$('.workspace').insertAdjacentHTML('beforeend','<details><summary>Trial details</summary><div class="actions"></div></details><footer>Simulated camera and driver responses · Research prototype</footer><dialog><header><strong>Settings</strong><button onclick="this.closest(\'dialog\').close()">Done</button></header><div id="extra" class="actions"></div><button class="primary" id="apply">Apply and restart</button></dialog>')
+$('.workspace').insertAdjacentHTML('beforeend','<details><summary>Trial details</summary><p id="assume"></p><div class="actions"></div></details><footer>Simulated camera and driver responses · Research prototype</footer><dialog><header><strong>Settings</strong><button onclick="this.closest(\'dialog\').close()">Done</button></header><div id="extra" class="actions"></div><button class="primary" id="apply">Apply and restart</button></dialog>')
 move('header','#btnAdvToggle');move('.strip','#ctrlStatePill','#clockLabel')
 move('nav','#btnPlayPause','#selBehavior');move('#speed','#vehSpeed','#vVehSpeed');move('nav','#speed','#btnRandom','#btnSendAnimal')
 move('details','.cam-stats');move('details .actions','#btnStep','#btnReset','#seedLabel','#btnExportCsv','#btnExportJson')
@@ -244,7 +246,11 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     let vehStart = parseFloat(document.getElementById("vehStart").value);
     const earliestRead = Math.min(STATIC_X - SIGN_READ_RANGE, FIRST_BEACON_X - BEACON_SIGHT_RANGE);
     if (vehStart > earliestRead - 20) vehStart = earliestRead - 20;
+    const road=document.querySelector('#terrain').value, light=document.querySelector('#light').value;
+    const sight=Math.min(({open:175,bend:50,s:70,hill:45})[road],({day:175,dusk:95,night:55,fog:35})[light]);
+    const lamp=Math.min(({open:100,bend:80,s:75,hill:85})[road],({day:100,dusk:100,night:90,fog:55})[light]);
     return {
+      road,light,sight,lamp,
       behavior: document.getElementById("selBehavior").value,
       species: document.getElementById("selSpecies").value,
       spacing: parseFloat(document.getElementById("selSpacing").value),
@@ -523,7 +529,7 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
       const vInit = p.vehSpeedKmh / 3.6;
 
       if (key === "static" && !a.staticTriggered && simState.complianceOk) {
-        if (a.x >= STATIC_X - SIGN_READ_RANGE && a.x <= STATIC_X) {
+        if (a.x >= STATIC_X - Math.min(SIGN_READ_RANGE,p.lamp) && a.x <= STATIC_X) {
           a.staticTriggered = true;
           a.v *= 0.95;
           a.receiptState = "STATIC";
@@ -536,7 +542,7 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
       let src = "";
       if (simState.complianceOk && (bState === "YELLOW" || bState === "RED")) {
         if (key === "lights") {
-          const aheadIdx = simState.beacons.findIndex(bx => bx >= a.x && (bx - a.x) <= BEACON_SIGHT_RANGE);
+          const aheadIdx = simState.beacons.findIndex(bx => bx >= a.x && (bx - a.x) <= p.lamp);
           if (aheadIdx >= 0) { seen = bState; src = `Beacon #${aheadIdx + 1}`; }
         }
       }
@@ -549,7 +555,7 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
         if (seen === "RED" && a.redBrakeT === null) a.redBrakeT = simT + Math.max(0.5, p.reactTime - 0.30);
       }
 
-      if (onRoadNow && (CROSSING_X - a.x) > 0 && (CROSSING_X - a.x) <= SIGHT_RANGE && a.redBrakeT === null) {
+      if (onRoadNow && (CROSSING_X - a.x) > 0 && (CROSSING_X - a.x) <= p.sight && a.redBrakeT === null) {
         a.redBrakeT = simT + Math.max(0.5, p.reactTime - (a.staticTriggered ? 0.15 : 0));
       }
 
@@ -628,36 +634,34 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     const c = simState.ctrl;
     ctx.clearRect(0, 0, W, H);
 
-    // Bright Nordic daylight sky & forest
-    const sky = ctx.createLinearGradient(0, 0, 0, 82);
-    sky.addColorStop(0, "#8db9d7"); sky.addColorStop(1, "#ffe8c7");
-    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 82);
-    ctx.fillStyle = "#6a8967"; ctx.fillRect(0, 82, W, H - 82);
-
-    for(let layer=0;layer<3;layer++){
- ctx.fillStyle=["#93acb4","#65858c","#375f60"][layer];ctx.beginPath();ctx.moveTo(0,82);
- for(let x=0;x<=1280;x+=8)ctx.lineTo(x,40+layer*14+12*Math.sin(x/73+layer*2)+5*Math.cos(x/19)+8*Math.cos(x/145));
- ctx.lineTo(1280,82);ctx.fill()}
- for(let i=0;i<220;i++){let x=(i*117.41)%1280,y=82+(i*43%180)*(Math.abs(x-640)/640)**2,h=(y-82)*.55+9+i%21;
- if(Math.abs(x-640)<110+(y-82)*2.6)continue;
- ctx.fillStyle=["#234f49","#366458","#1e4946","#47755d"][i%4];ctx.beginPath();ctx.moveTo(x,y-h);ctx.lineTo(x-h*.24,y);ctx.lineTo(x+h*.24,y);ctx.fill()}
- // Highway perspective
-    ctx.fillStyle = "#475569";
-    ctx.beginPath(); ctx.moveTo(585, 82); ctx.lineTo(695, 82); ctx.lineTo(1140, H); ctx.lineTo(140, H); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.moveTo(593, 82); ctx.lineTo(175, H); ctx.moveTo(687, 82); ctx.lineTo(1105, H); ctx.stroke();
-    ctx.strokeStyle = "#facc15"; ctx.setLineDash([16, 12]);
-    ctx.beginPath(); ctx.moveTo(640, 82); ctx.lineTo(640, H); ctx.stroke(); ctx.setLineDash([]);
-
-    // Delineators
-    for (let i = 1; i <= 6; i++) {
-      const f = i / 6;
-      const py = 82 + f * (H - 82);
-      ctx.fillStyle = "#f8fafc";
-      ctx.fillRect(585 - f * 415, py - 14 * f, 4, 14 * f);
-      ctx.fillRect(695 + f * 415, py - 14 * f, 4, 14 * f);
+    const night=p.light==='night',dusk=p.light==='dusk',fog=p.light==='fog';
+    const sky=ctx.createLinearGradient(0,0,0,100);
+    sky.addColorStop(0,night?'#091532':dusk?'#746c9e':fog?'#a7b8bf':'#75add5');
+    sky.addColorStop(1,night?'#46658a':dusk?'#ffba84':'#f5efe1');
+    ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+    if(night)for(let i=0;i<110;i++){ctx.fillStyle='#ffffffaa';ctx.fillRect(i*379%W,i*17%76,1.6,1.6)}
+    ctx.fillStyle=dusk?'#ffdd96':'#fff7df';ctx.beginPath();ctx.arc(914,dusk?53:32,night?12:17,0,7);ctx.fill();
+    for(let i=0;i<3;i++){
+      ctx.fillStyle=(night?['#263c61','#172947','#11203a']:dusk?['#af7d85','#795e75','#514966']:['#90abbc','#65868c','#345d61'])[i];
+      ctx.beginPath();ctx.moveTo(0,105);for(let x=0;x<=W;x+=5)ctx.lineTo(x,49+i*15+15*Math.sin(x/95+i)+6*Math.cos(x/27)+2*Math.sin(x/7));ctx.lineTo(W,105);ctx.fill()
     }
-
+    ctx.fillStyle=night?'#132b31':dusk?'#514a40':'#719160';ctx.fillRect(0,94,W,H);
+    const mid=f=>640+(p.road==='bend'?-450*(1-f)**2:p.road==='s'?220*Math.sin(8*f)*(1-f)**1.7:p.road==='hill'?75*(1-f):0);
+    const half=f=>p.road==='hill'?146+310*f:46+410*f;
+    const y0=p.road==='hill'?117:94;
+    const yp=f=>y0+f*(H-y0);
+    for(let i=0;i<420;i++){
+      let f=(i/420)**2,x=(i*487.37)%W,y=yp(f),h=15+f*122+16*Math.sin(i*13);
+      if(Math.abs(x-mid(f))<half(f)+h*.39+22||p.road==='open'&&f>.23)continue;
+      ctx.fillStyle=night?['#071821','#10232a'][i%2]:dusk?['#2c303b','#3a3642'][i%2]:['#1c4844','#305b4b','#3f7157'][i%3];
+      for(let j=0;j<3;j++){ctx.beginPath();ctx.moveTo(x,y-h+j*h*.2);ctx.lineTo(x-h*(.14+.055*j),y-h*(.4-j*.2));ctx.lineTo(x+h*(.14+.055*j),y-h*(.4-j*.2));ctx.fill()}
+    }
+    function path(k,rev=false){for(let i=0;i<=100;i++){let f=rev?1-i/100:i/100;ctx.lineTo(mid(f)+k*half(f),yp(f))}}
+    for(let k of [1.09,1.025]){ctx.beginPath();path(-k);path(k,true);ctx.fillStyle=k>1.04?(night?'#2a3841':'#939287'):(night?'#202d44':dusk?'#484554':'#4e5b6a');ctx.fill()}
+    if(night){ctx.save();ctx.clip();let beam=ctx.createRadialGradient(640,295,0,640,295,162);beam.addColorStop(0,'#fff4b470');beam.addColorStop(1,'#fff4b400');ctx.fillStyle=beam;ctx.fillRect(0,0,W,H);ctx.restore()}
+    for(let k of [-1,1,0]){ctx.beginPath();path(k);ctx.lineWidth=2.5;ctx.strokeStyle=k?'#eff4fa':'#f8c349';ctx.setLineDash(k?[]:[14,11]);ctx.stroke()}ctx.setLineDash([]);
+    for(let k of [-1,1])for(let i=1;i<=8;i++){let f=(i/8)**1.65,x=mid(f)+k*(half(f)+10+f*14),y=yp(f);ctx.fillStyle='#f7fafc';ctx.fillRect(x,y-6-15*f,3+3*f,6+15*f);ctx.fillStyle='#f67b36';ctx.fillRect(x,y-4-13*f,3+3*f,3)}
+    if(fog){let haze=ctx.createLinearGradient(0,75,0,H);haze.addColorStop(0,'#dde6ebee');haze.addColorStop(1,'#dde6eb44');ctx.fillStyle=haze;ctx.fillRect(0,0,W,H)}
     // Active roadside beacon lamp in camera view
     const pulse = p.reducedMotion ? 1 : (0.55 + 0.45 * Math.sin(simT * 8));
     if (c.state === "YELLOW" || c.state === "RED") {
@@ -678,8 +682,8 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
       const norm = (e.y + 11.0) / 22.0;
       
       const ay = 178 + (e.id - 1) * 14;
-      const edge=47+418*(ay+21-82)/(H-82);
-      const ax=640+Math.sign(e.y)*(Math.min(1,Math.abs(e.y)/LANE_W)*edge+Math.max(0,Math.abs(e.y)-LANE_W)*39);
+      const f=(ay+21-y0)/(H-y0),edge=half(f);
+      const ax=mid(f)+Math.sign(e.y)*(Math.min(1,Math.abs(e.y)/LANE_W)*edge+Math.max(0,Math.abs(e.y)-LANE_W)*29);
       drawAnimalBig(ctx, ax, ay, 1.45, p.species, simT);
 
       const tr = c.tracks[e.id];
@@ -802,6 +806,8 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     simT = 0; frozen = false;carry=0;clearTimeout(timer);
     document.getElementById("btnSendAnimal").textContent = "Run trial";
     simState = initSimState(readUI());
+    const p=simState.params;document.querySelector('#rangeInfo').textContent="Sight · "+p.sight+" m";
+    document.querySelector('#assume').textContent="Model assumptions: drivers can see an animal on the road from "+p.sight+" m and a beacon from "+p.lamp+" m. The camera overlooks the crossing. Its detection probability stays fixed across scenes. The diagrams show distance along the road.";
     updateLabels();
     renderAll();
   }
@@ -891,10 +897,10 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `wildroad_v4_seed_${currentSeed}.json`; a.click();
   };
   document.getElementById("btnExportCsv").onclick = () => {
-    const rows = ["arm,outcome,collision,receipt_src,receipt_t,impact_speed_kmh,final_x_m"];
+    const rows = ["road,light,sight_m,beacon_range_m,arm,outcome,collision,receipt_src,receipt_t,impact_speed_kmh,final_x_m"];
     for (const k of ["baseline","static","lights"]) {
       const a = simState.arms[k];
-      rows.push(`${k},${a.outcome},${a.collision},"${a.receiptSrc}",${a.receiptT ?? ""},${a.impactSpeed ?? ""},${a.x.toFixed(2)}`);
+      rows.push(`${simState.params.road},${simState.params.light},${simState.params.sight},${simState.params.lamp},${k},${a.outcome},${a.collision},"${a.receiptSrc}",${a.receiptT ?? ""},${a.impactSpeed ?? ""},${a.x.toFixed(2)}`);
     }
     const blob = new Blob([rows.join("\n")], { type: "text/csv" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `wildroad_v4_seed_${currentSeed}.csv`; a.click();
@@ -913,7 +919,14 @@ $('#card_static .arm-title').textContent='Static sign';$('#card_lights .arm-titl
     requestAnimationFrame(loop);
   }
 
-  applyExample("yellow_then_red");document.getElementById("btnPlayPause").click();
+  function blind(example="bend"){
+    applyExample("yellow_then_red");
+    for(const [id,val] of Object.entries({terrain:example==="open"?"open":"bend",light:example==="open"?"day":"night",vehSpeed:105,vehStart:160,selBehavior:example==="late"?"sprint":"stopped_on_road",appearDelay:example==="late"?19:12,playSpeed:2,presetSelect:"custom"}))document.getElementById(id).value=val;
+    document.getElementById('btnRestart').click()
+  }
+  for(const id of ['terrain','light']) document.getElementById(id).onchange=()=>document.getElementById("btnRestart").click();
+  document.getElementById("demo").onchange=e=>{if(e.target.value)blind(e.target.value);e.target.value=""};
+  blind();
   requestAnimationFrame(loop);
 })();
 </script>
