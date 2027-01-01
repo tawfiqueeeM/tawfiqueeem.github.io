@@ -241,24 +241,6 @@
       </div>
     </section>
 
-    <div class="signal-card container">
-      <div><h2>Play with a signal</h2>
-      <p class="card-desc">Move the frequency slider to change how many times the wave twists around the loop. Pause it to compare the shapes.</p></div>
-      <figure id="instrument" aria-label="Interactive parametric waveform">
-        <div class="plot">
-          <canvas aria-label="Gold loops traced along a twisting wave">Parametric wave study</canvas>
-          <span class="cross">+</span><span class="cross">+</span><span class="cross">+</span><span class="cross">+</span>
-        </div>
-        <figcaption>
-          <button id="toggle" aria-label="Pause animation" type="button">Ⅱ</button>
-          <label for="frequency">Frequency</label>
-          <input id="frequency" type="range" min="1" max="8" value="3" step="1">
-          <output for="frequency">3×</output>
-          <button id="reset" type="button" aria-label="Reset waveform" title="Reset waveform">↺</button>
-        </figcaption>
-      </figure>
-    </div>
-
     <section id="posts" class="section" aria-labelledby="posts-title" aria-roledescription="carousel">
       <div class="container">
         <div class="section-header">
@@ -481,7 +463,16 @@
       </p>
     </div>
   </footer>
-  <script src="wave.js"></script>
+  <script>
+  (() => {
+    const clock = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Oslo', hour: '2-digit', minute: '2-digit'
+    });
+    const update = () => document.getElementById('oslo').textContent = clock.format(new Date());
+    update();
+    setInterval(update, 10000);
+  })();
+  </script>
   <script src="posts.js"></script>
 </body>
 </html>
