@@ -5,13 +5,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sheikh Tawfique Elahi — Electrical, Automation &amp; Control Systems Engineer</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2320211e%22%2F%3E%3Cpath%20d%3D%22M4%2022%2010%2010%2016%2022%2022%2010%2028%2022%22%20fill%3D%22none%22%20stroke%3D%22%23e2c183%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="icon" href="ste/icon.svg">
+  <link rel="preload" as="image" href="engineering.webp">
   <meta
     name="description"
     content="Engineering portfolio of Sheikh Tawfique Elahi — Electrical, Automation & Control Systems Engineer in Oslo, Norway. Industrial automation, PLC/SCADA, virtual sensing, and 3D digital twins."
   />
   <link rel="stylesheet" href="styles.css?v=trail" />
-<link rel="stylesheet" href="showcase.css?v=panorama1"></head>
+<link rel="stylesheet" href="showcase.css?v=panorama1"><link rel="stylesheet" href="ste/site.css"><script defer src="ste/site.js"></script></head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
 
@@ -28,15 +29,16 @@
     <symbol id="i-bolt" viewBox="0 0 40 40"><path fill="#f1a400" d="M19 3h15L23 17h9L12 39l4-16H6Z"/><path fill="#ffdb34" d="M18 2h14L21 15h9L13 34l4-14H6Z"/></symbol>
     <symbol id="i-cup" viewBox="0 0 40 40"><path stroke="#e1a127" stroke-width="4" fill="none" d="M11 9H3q0 13 12 13m14-13h8q0 13-12 13M20 22v10"/><path fill="#ffcb36" d="M9 4h22v10q0 12-11 12T9 14Z"/><rect fill="#d89123" x="10" y="30" width="20" height="6" rx="3"/><path fill="#fff6b9" d="m20 7 2 4 5 1-4 3 1 5-4-2-4 2 1-5-4-3 5-1Z"/></symbol>
   </defs></svg>
-<header class="mast"><a href="#top">Sheikh Tawfique Elahi</a><nav><a href="#work">Work</a><a href="#research">Research</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<header class="bar"><a href="#top" aria-label="Sheikh Tawfique Elahi, home"><canvas width="128" height="128" id="circuit"></canvas></a>
+<button hidden aria-controls="links" aria-expanded="false">Menu</button>
+<nav id="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
 <main id="main">
-<section class="show" aria-label="Engineering portfolio">
-<h1>Automation &amp; Control</h1>
-<p>Electrical engineer based in Oslo, Norway.</p>
-<div class="focus">Industrial automation · Digital twins · Intelligent sensing</div>
-<nav><a href="#work">Explore my work ›</a><a href="#about">About me ›</a></nav>
-<img class="panorama" src="engineering.webp" width="2243" height="701" fetchpriority="high" alt="Concept illustration of a tea dryer and conveyor, biogas digesters and an articulated robotic arm">
-</section>
+<section class="intro"><div><b>Oslo, Norway</b>
+<h1>Sheikh Tawfique<br>Elahi</h1>
+<h2>Robotics &amp; Control Engineering</h2>
+<p>MSc student at OsloMet</p>
+<a href="#work">Explore projects ↓</a> <a href="#contact">Get in touch ↗</a></div>
+<div class="arm" aria-hidden="true"></div></section>
 <nav id="work" class="showcase-links" aria-label="Featured projects">
 <a href="#factory"><strong>PanchaRupa Factory</strong>Explore the digital twin ›</a>
 <a href="#research"><strong>Biogas Research</strong>Explore the thesis ›</a>
@@ -329,67 +331,38 @@
     </section>
 
     <!-- Where I’ve worked -->
-    <section id="experience" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <h2>Experience Timeline</h2>
-        </div>
-
-        <ol class="timeline">
-          <li class="timeline-item">
-            <div class="timeline-period">11/2021 – 05/2022</div>
-            <div class="timeline-content">
-              <h3>Manarat International University</h3>
-              <p class="timeline-role">Lab Officer</p>
-              <p class="timeline-desc">
-                Supervised hands-on electrical and automation lab sessions for 100+ students with
+    <section id="education" class="journey"><h2>Education</h2><article class="scene" >
+<img loading="lazy" src="ste/4.webp" alt="">
+<div><small>2016 – 2020 · India</small><h3>Aligarh Muslim University</h3><strong>B.Tech in Electrical Engineering</strong><p>Power systems, electrical machines and control engineering.</p></div>
+<footer>Campus photo · <a href="https://commons.wikimedia.org/wiki/File:Victoria_Gate,_Aligarh_Muslim_University.jpg">TheAutumnal</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized</footer>
+</article><article class="scene" id="robotics">
+<img loading="lazy" src="ste/5.webp" alt="">
+<div><small>2023 – Present · Norway</small><h3>Oslo Metropolitan University</h3><strong>MSc in Applied Computer and Information Technology</strong><p>Specialization in Robotics and Control</p></div>
+<footer>Campus photo · <a href="https://commons.wikimedia.org/wiki/File:Pilestredet_32,_Oslo_(OsloMet).jpg">Ssu</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized</footer>
+</article></section>
+<section id="experience" class="journey"><h2>Experience</h2><article class="scene" >
+<img loading="lazy" src="ste/0.webp" alt="">
+<div><small>06/2018 – 07/2018 · Bangladesh</small><h3>Summit Power International</h3><strong>Power Generation Intern</strong><p>Monitored SCADA systems, assisted with the 36,000-hour maintenance cycle, and
+                participated in electrical safety checks at the 102 MW Narayanganj power plant.</p></div>
+<footer>Illustrative photo · <a href="https://commons.wikimedia.org/wiki/File:RPCL-Raozan_Power_Plant.jpg">TahasinM</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized</footer>
+</article><article class="scene" >
+<img loading="lazy" src="ste/1.webp" alt="">
+<div><small>06/2019 – 08/2019 · Bangladesh</small><h3>United Shakti Ltd</h3><strong>Manufacturing and Testing Intern</strong><p>Conducted ISO-compliant QA testing and diagnostics on transformers, PFI units,
+                and UPS systems, documenting test reports and workflow improvements.</p></div>
+<footer>Illustrative photo · <a href="https://commons.wikimedia.org/wiki/File:Power_Transformer.jpg">DMGualtieri</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> · resized</footer>
+</article><article class="scene" >
+<img loading="lazy" src="ste/2.webp" alt="">
+<div><small>08/2020 – 11/2021 · Bangladesh</small><h3>PanchaRupa</h3><strong>Automation &amp; Electrical Design Engineer</strong><p>Led process automation planning, electrical layout, and throughput engineering
+                for tea processing. This work informed the factory’s digital twin.</p></div>
+<footer>Illustrative photo · <a href="https://commons.wikimedia.org/wiki/File:Tea_Garden_in_Panchagarh_.jpg">Nisad.nhn</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized</footer>
+</article><article class="scene" >
+<img loading="lazy" src="ste/3.webp" alt="">
+<div><small>11/2021 – 05/2022 · Bangladesh</small><h3>Manarat International University</h3><strong>Lab Officer</strong><p>Supervised hands-on electrical and automation lab sessions for 100+ students with
                 100% HSE compliance, mentored Arduino-based prototypes, and installed/configured
-                32 desktop systems ahead of schedule.
-              </p>
-            </div>
-          </li>
-
-          <li class="timeline-item">
-            <div class="timeline-period">08/2020 – 11/2021</div>
-            <div class="timeline-content">
-              <h3>PanchaRupa</h3>
-              <p class="timeline-role">Automation &amp; Electrical Design Engineer</p>
-              <p class="timeline-desc">
-                Led process automation planning, electrical layout, and throughput engineering
-                for tea processing. This work informed the factory’s digital twin.
-              </p>
-            </div>
-          </li>
-
-          <li class="timeline-item">
-            <div class="timeline-period">06/2019 – 08/2019</div>
-            <div class="timeline-content">
-              <h3>United Shakti Ltd</h3>
-              <p class="timeline-role">Manufacturing and Testing Intern</p>
-              <p class="timeline-desc">
-                Conducted ISO-compliant QA testing and diagnostics on transformers, PFI units,
-                and UPS systems, documenting test reports and workflow improvements.
-              </p>
-            </div>
-          </li>
-
-          <li class="timeline-item">
-            <div class="timeline-period">06/2018 – 07/2018</div>
-            <div class="timeline-content">
-              <h3>Summit Power International</h3>
-              <p class="timeline-role">Power Generation Intern</p>
-              <p class="timeline-desc">
-                Monitored SCADA systems, assisted with the 36,000-hour maintenance cycle, and
-                participated in electrical safety checks at the 102 MW Narayanganj power plant.
-              </p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Skills, Standards & Certifications -->
-    <section id="skills" class="section">
+                32 desktop systems ahead of schedule.</p></div>
+<footer>Illustrative photo · <a href="https://commons.wikimedia.org/wiki/File:Arduino_Uno_.jpg">Ray.Kuo.2017</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · resized</footer>
+</article></section>
+<section id="skills" class="section">
       <div class="container">
         <div class="section-header">
           <h2>Tools &amp; credentials</h2>
@@ -448,53 +421,7 @@
     </section>
 
     <!-- Education & Contact -->
-    <section id="education" class="section section-alt">
-      <div class="container two-col">
-        <div>
-          <div class="section-header">
-            <h2>Education</h2>
-          </div>
-
-          <div class="edu-stack">
-            <article class="card">
-              <div class="edu-header">
-                <h3>BI Norwegian Business School</h3>
-                <span class="badge badge-accent">2026 – Expected 2029</span>
-              </div>
-              <p class="edu-degree">Bachelor in Data Science for Business</p>
-              <p class="card-desc">
-                Oslo, Norway &bull; Full-time. First-semester exams completed Dec 2026.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="edu-header">
-                <h3 id="robotics">OsloMet — Oslo Metropolitan University</h3>
-                <span class="badge badge-accent">Expected June 2027</span>
-              </div>
-              <p class="edu-degree">MSc in Robotics &amp; Control</p>
-              <p class="card-desc">
-                90 ECTS completed (Phase 2 of Long Thesis submitted Autumn 2026).
-                Graduate focus on control theory, virtual sensing, industrial automation, and
-                autonomous systems.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="edu-header">
-                <h3>Aligarh Muslim University</h3>
-                <span class="badge badge-neutral">2016 – 2020</span>
-              </div>
-              <p class="edu-degree">B.Tech in Electrical Engineering &bull; NOKUT Recognized, 180 ECTS</p>
-              <p class="card-desc">
-                Core engineering foundation in power systems, electrical machines, control
-                engineering, and embedded instrumentation.
-              </p>
-            </article>
-          </div>
-        </div>
-
-        <div class="contact-column">
+    <section class="section"><div class="container"><div class="contact-column">
         <div id="contact">
           <div class="section-header">
             <h2>Get in touch</h2>
@@ -539,7 +466,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 Sheikh Tawfique Elahi &bull; Oslo, Norway</p>
+      <p>&copy; 2027 Sheikh Tawfique Elahi &bull; Oslo, Norway</p>
       <p class="footer-links">
         <a href="https://tawfiqueeem.github.io/PanchaRupa/demos/virtual-factory/" target="_blank" rel="noopener noreferrer">PanchaRupa factory</a>
         <span aria-hidden="true">&middot;</span>
@@ -553,5 +480,6 @@
   <script src="posts.js"></script>
 </body>
 </html>
+
 
 
