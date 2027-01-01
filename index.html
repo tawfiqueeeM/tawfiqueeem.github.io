@@ -12,7 +12,10 @@
     content="Engineering portfolio of Sheikh Tawfique Elahi — Electrical, Automation & Control Systems Engineer in Oslo, Norway. Industrial automation, PLC/SCADA, virtual sensing, and 3D digital twins."
   />
   <link rel="stylesheet" href="styles.css?v=trail" />
-<link rel="stylesheet" href="showcase.css?v=panorama1"><link rel="stylesheet" href="ste/site.css"><script defer src="ste/site.js"></script></head>
+<link rel="stylesheet" href="showcase.css?v=panorama1"><link rel="stylesheet" href="ste/site.css?v=2"><script defer src="ste/site.js"></script><script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<script async src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous"></script>
+<script defer src="ste/motion.js"></script></head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
 
@@ -39,11 +42,13 @@
 <p>MSc student at OsloMet</p>
 <a href="#work">Explore projects ↓</a> <a href="#contact">Get in touch ↗</a></div>
 <div class="arm" aria-hidden="true"></div></section>
-<nav id="work" class="showcase-links" aria-label="Featured projects">
-<a href="#factory"><strong>PanchaRupa Factory</strong>Explore the digital twin ›</a>
-<a href="#research"><strong>Biogas Research</strong>Explore the thesis ›</a>
-<a href="/HumanMotion/"><strong>HumanMotion</strong>Explore motion tracking ›</a>
-</nav>
+<nav id="work" aria-label="Selected projects">
+<h2>Selected projects</h2>
+<a href="#research"><strong>MaxBiogas</strong><span>Industrial sensing ↗</span></a>
+<a href="#factory"><strong>PanchaRupa Factory</strong><span>Digital twin ↗</span><small>Photo · Nisad.nhn · CC BY-SA 4.0</small></a>
+<a href="/HumanMotion/"><strong>Human Motion</strong><span>Motion tracking ↗</span>
+<svg viewBox="0 0 320 180" aria-hidden="true"><defs><pattern id="points" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="#a2eaff"/></pattern></defs>
+<g fill="none" stroke="url(#points)" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="17" d="M194 26L179 24M174 43L148 92M173 46L131 48L102 76M172 49L194 78L232 58M150 93L201 109L218 156L241 158M146 91L107 138L52 118L39 135"/><path stroke-width="32" d="M184 23M185 23L184 24M170 49L148 90"/></g></svg></a></nav>
 <section class="bio container" id="about"><img loading="lazy" src="portrait.jpg" alt="Sheikh Tawfique Elahi" width="110" height="110"><div><h2>About me</h2><p class="summary">I helped a tea factory in Bangladesh scale production from 100 to 1,000 kg a month. Now I’m studying how much we can learn about a biogas reactor from the sensors it already has.</p>
         
 <p>Oslo · <time id="oslo"></time> · <a id="duolingo" href="https://www.duolingo.com/profile/SheikhTawfique">Norwegian (B1)</a></p>
